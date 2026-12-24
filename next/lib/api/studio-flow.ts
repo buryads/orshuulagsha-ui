@@ -62,6 +62,8 @@ export interface WordSuggestion {
   example: string | null;
   moderator_edited: boolean;
   confirmations: number;
+  audio_uuid?: string | null;
+  audio_url?: string | null;
 }
 
 export interface WordItem {
@@ -72,6 +74,7 @@ export interface WordItem {
   query: string;
   direction: WordDirection;
   demand: number;
+  search_count?: number;
   contexts: string[];
   suggestion: WordSuggestion | null;
   moderator_note: string | null;
@@ -166,6 +169,7 @@ const WORDS = '/api/studio/word-requests';
 export interface WordAnswerInput {
   translations: string[];
   example?: string;
+  audio_uuid?: string;
 }
 
 export async function answerWordRequest(id: number, input: WordAnswerInput): Promise<void> {

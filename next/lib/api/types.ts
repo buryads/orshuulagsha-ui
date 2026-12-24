@@ -252,6 +252,8 @@ export interface TranslationSuggestion {
   example?: string | null;
   confirmations?: number;
   moderator_edited?: boolean;
+  audio_uuid?: string | null;
+  audio_url?: string | null;
 }
 
 export interface CreatedWord {

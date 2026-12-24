@@ -82,6 +82,15 @@ export async function linkWordRequestSuggestion(
   return body.data.word;
 }
 
+export async function searchBurwords(q: string): Promise<CreatedWord[]> {
+  const body = await apiCall<{ data: CreatedWord[] }>(
+    'GET',
+    `${RESOURCE}/translation-suggestions/search-burwords`,
+    { params: { q } },
+  );
+  return body.data;
+}
+
 export async function rejectWordRequestSuggestion(
   id: number,
   reason: string,
