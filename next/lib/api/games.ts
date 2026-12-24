@@ -38,6 +38,42 @@ export interface WordleGuessResult {
   word_info: WordleWordInfo | null;
 }
 
+export interface AliasWordCard {
+  word: string;
+  hint: string;
+  slug: string | null;
+}
+
+export interface AliasDeckData {
+  game: 'alias';
+  lang: 'bur' | 'ru';
+  count: number;
+  words: AliasWordCard[];
+}
+
+export interface BombPartyPromptData {
+  game: 'bombparty';
+  syllable: string;
+  round: number;
+  timer_sec: number;
+  min_length: number;
+}
+
+export type BombPartyRejectReason =
+  | 'invalid_word'
+  | 'missing_syllable'
+  | 'already_used'
+  | 'word_not_found';
+
+export interface BombPartyCheckResult {
+  valid: boolean;
+  reason: BombPartyRejectReason | null;
+  word: string;
+  syllable: string;
+  points: number;
+  word_info: WordleWordInfo | null;
+}
+
 export interface RecordGameSessionPayload {
   game: GameId;
   mode: GameMode;
@@ -121,6 +157,51 @@ export async function getGamesStats(): Promise<GamesStatsResponse> {
   const body = await apiCall<{ data: GamesStatsResponse }>(
     'GET',
     '/api/games/stats',
+  );
+  return body.data;
+}
+
+export async function getAliasWords(params?: {
+  count?: number;
+  lang?: 'bur' | 'ru';
+}): Promise<AliasDeckData> {
+  const search = new URLSearchParams();
+  if (params?.count) search.set('count', String(params.count));
+  if (params?.lang) search.set('lang', params.lang);
+  const qs = search.toString();
+  const body = await apiCall<{ data: AliasDeckData }>(
+    'GET',
+    `/api/games/alias/words${qs ? `?${qs}` : ''}`,
+  );
+  return body.data;
+}
+
+export async function getBombPartyPrompt(params?: {
+  round?: number;
+  exclude?: string[];
+}): Promise<BombPartyPromptData> {
+  const search = new URLSearchParams();
+  if (params?.round) search.set('round', String(params.round));
+  if (params?.exclude && params.exclude.length > 0) {
+    search.set('exclude', params.exclude.join(','));
+  }
+  const qs = search.toString();
+  const body = await apiCall<{ data: BombPartyPromptData }>(
+    'GET',
+    `/api/games/bombparty/prompt${qs ? `?${qs}` : ''}`,
+  );
+  return body.data;
+}
+
+export async function checkBombPartyWord(payload: {
+  syllable: string;
+  word: string;
+  used_words?: string[];
+}): Promise<BombPartyCheckResult> {
+  const body = await apiCall<{ data: BombPartyCheckResult }>(
+    'POST',
+    '/api/games/bombparty/check',
+    { data: payload },
   );
   return body.data;
 }
