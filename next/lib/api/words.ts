@@ -12,6 +12,14 @@ export interface GetBurWordsParams {
   perPage: number;
 }
 
+export function normalizeWordIdentifier(raw: string): string {
+  try {
+    return decodeURIComponent(raw).trim();
+  } catch {
+    return raw.trim();
+  }
+}
+
 export async function getBurWords(
   params: GetBurWordsParams,
 ): Promise<PaginatedResponse<Word>> {
@@ -20,10 +28,11 @@ export async function getBurWords(
   });
 }
 
-export async function getOneBurWord(slug: string): Promise<Word> {
+export async function getOneBurWord(slugOrId: string): Promise<Word> {
+  const normalized = normalizeWordIdentifier(slugOrId);
   const body = await apiCall<DataEnvelope<Word>>(
     'GET',
-    `${RESOURCE_BUR}/${slug}`,
+    `${RESOURCE_BUR}/${encodeURIComponent(normalized)}`,
   );
   return body.data;
 }

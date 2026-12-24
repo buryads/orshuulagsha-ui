@@ -6,12 +6,18 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { routing } from '@/i18n/routing';
+import { getSiteMetadataBase } from '@/lib/site-url';
 import { manrope, jakarta, fraunces, jetbrainsMono } from '../fonts';
 import '../globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: getSiteMetadataBase(),
   title: 'Orshuulagsha — Buryad Dictionary',
   description: 'Buryad-Russian-English dictionary and language learning platform',
+  openGraph: {
+    siteName: 'buryads.com',
+    type: 'website',
+  },
 };
 
 export function generateStaticParams() {

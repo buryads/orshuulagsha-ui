@@ -3,6 +3,7 @@
     "home": "Home",
     "dictionary": "Dictionary",
     "names": "Names",
+    "songs": "Songs",
     "packs": "Flashcards",
     "quiz": "Quiz",
     "search": "Search",
@@ -125,7 +126,9 @@
     "navigation": {
       "home": "Home",
       "dictionary": "Dictionary",
+      "words": "All words",
       "names": "Names",
+      "songs": "Songs",
       "packs": "Flashcards",
       "changes": "What's new",
       "help": "Help the project",
@@ -255,7 +258,25 @@
     "buryadSongs": "Buryad songs"
   },
   "wordPage": {
-    "similar": "Similar words"
+    "similar": "Similar words",
+    "metaTitle": "The word \"{word}\" — translation",
+    "metaDescription": "Translation of the Buryad word \"{word}\", meanings and similar words."
+  },
+  "wordsPage": {
+    "title": "Words",
+    "description": "Buryad words database with translations.",
+    "totalCount": "Total words: {count}",
+    "empty": "Words list is temporarily unavailable."
+  },
+  "songs": {
+    "title": "Buryad songs",
+    "description": "Listen to Buryad songs with synchronized subtitles.",
+    "empty": "No songs available yet.",
+    "withSubtitles": "With subtitles",
+    "lyrics": "Lyrics",
+    "clickLineHint": "Click any line to jump to that part of the song.",
+    "backToSongs": "Songs breadcrumb",
+    "songDescription": "Listen to the Buryad song \"{title}\" with synchronized lyrics."
   },
   "names": {
     "searchPlaceholder": "Search by name or meaning…",

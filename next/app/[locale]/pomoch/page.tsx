@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PostActions } from '@/components/pomoch/post-actions';
 import { VolunteerForm } from '@/components/pomoch/volunteer-form';
+import { buildPageAlternates, getSiteMetadataBase } from '@/lib/site-url';
 
 const POSTER = '/images/znatoki-poster.jpg';
 
@@ -13,12 +14,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale: params.locale, namespace: 'pomoch' });
   return {
-    metadataBase: new URL('https://next.buryads.com'),
+    metadataBase: getSiteMetadataBase(),
     title: t('metaTitle'),
     description: t('metaDescription'),
+    alternates: buildPageAlternates(params.locale, '/pomoch'),
     openGraph: {
       title: t('metaTitle'),
       description: t('metaDescription'),
+      url: `/${params.locale}/pomoch`,
       images: [{ url: POSTER, width: 1080, height: 1080, alt: t('posterAlt') }],
     },
     twitter: { card: 'summary_large_image', images: [POSTER] },
