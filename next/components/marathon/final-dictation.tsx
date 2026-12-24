@@ -12,6 +12,7 @@ import {
   type MarathonEvent,
 } from '@/lib/api/events';
 import { formatDate } from '@/lib/marathon/days';
+import { saveGuestFinal } from '@/lib/marathon/guest-progress';
 import { AudioButton } from './audio-button';
 
 type Phase =
@@ -22,7 +23,7 @@ type Phase =
   | { name: 'quiz'; data: FinalData; index: number; answers: Record<string, string | null> }
   | { name: 'sending'; data: FinalData; answers: Record<string, string | null> }
   | { name: 'sendError'; data: FinalData; answers: Record<string, string | null> }
-  | { name: 'result'; result: FinalResult };
+  | { name: 'result'; result: FinalResult; questions: FinalData['questions']; answers: Record<string, string | null> };
 
 export function FinalDictation({ event, signedIn }: { event: MarathonEvent; signedIn: boolean }): ReactElement {
   const t = useTranslations('marathon.final');
@@ -55,7 +56,10 @@ export function FinalDictation({ event, signedIn }: { event: MarathonEvent; sign
     try {
       const filled = Object.fromEntries(data.questions.map((q) => [q.id, answers[q.id] ?? null]));
       const result = await postFinalAnswers(event.slug, filled, data.seed);
-      setPhase({ name: 'result', result });
+      if (!signedIn && data.seed !== undefined) {
+        saveGuestFinal(event.slug, { seed: String(data.seed), answers: filled });
+      }
+      setPhase({ name: 'result', result, questions: data.questions, answers: filled });
     } catch (err) {
       const date = finalOpensOn(err);
       setPhase(date ? { name: 'notOpen', date } : { name: 'sendError', data, answers });
@@ -146,6 +150,42 @@ export function FinalDictation({ event, signedIn }: { event: MarathonEvent; sign
           </p>
           {phase.result.best !== null && phase.result.best > phase.result.correct && (
             <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t('best', { n: phase.result.best })}</p>
+          )}
+          {phase.result.results && phase.questions.length > 0 && (
+            <ol
+              aria-label={t('feedbackTitle')}
+              style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}
+            >
+              {phase.questions.map((q, i) => {
+                const verdict = phase.result.results?.[q.id];
+                if (!verdict) return null;
+                const given = phase.answers[q.id];
+                return (
+                  <li
+                    key={q.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'baseline',
+                      gap: 8,
+                      padding: '8px 12px',
+                      borderRadius: 10,
+                      fontSize: 14,
+                      background: verdict.correct ? 'var(--accent-green-soft)' : 'var(--tertiary-soft)',
+                    }}
+                  >
+                    <span aria-hidden style={{ fontWeight: 700 }}>
+                      {verdict.correct ? '✔' : '✖'}
+                    </span>
+                    <span style={{ flex: 1 }}>
+                      <strong>{i + 1}.</strong>{' '}
+                      {verdict.correct
+                        ? verdict.answer
+                        : `${given ?? t('skipped')} → ${t('rightAnswer', { answer: verdict.answer })}`}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
           )}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {event.greetings_available && (

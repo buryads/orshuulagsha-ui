@@ -8,6 +8,7 @@ import { signOut } from '@/lib/api/auth';
 import * as user from '@/lib/api/user';
 import type { IUser } from '@/lib/api/types';
 import { EmailNotifications } from './email-notifications';
+import { MarathonSettings } from './marathon-settings';
 
 function Field({ label, value }: { label: string; value?: string }) {
   return (
@@ -53,6 +54,8 @@ export function ProfileAccount() {
   const locale = useLocale();
   const [me, setMe] = useState<IUser | null>(null);
   const [failed, setFailed] = useState(false);
+  const [emailSync, setEmailSync] = useState(0);
+  const [marathonSync, setMarathonSync] = useState(0);
 
   useEffect(() => {
     user
@@ -92,7 +95,9 @@ export function ProfileAccount() {
         <Field label={t('email')} value={me?.email ?? (failed ? '—' : undefined)} />
       </section>
 
-      <EmailNotifications />
+      <EmailNotifications syncKey={emailSync} onProductNewsChange={() => setMarathonSync((k) => k + 1)} />
+
+      <MarathonSettings syncKey={marathonSync} onEmailPreferenceChange={() => setEmailSync((k) => k + 1)} />
 
       <section
         className="card"

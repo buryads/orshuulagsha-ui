@@ -444,6 +444,18 @@
       "serviceNote": "Service emails (password reset, new-login alerts) always arrive and cannot be turned off.",
       "loadFailed": "Could not load settings",
       "saveFailed": "Could not save, please try again"
+    },
+    "marathon": {
+      "title": "Sagaalgan marathon",
+      "notJoined": "You have not joined the current marathon yet",
+      "open": "Open marathon",
+      "district": "District / team",
+      "reminders": "Daily phrase and project news by email",
+      "remindersHint": "At most once a day during the marathon, unsubscribe link in every email",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Marathon settings saved",
+      "saveFailed": "Could not save marathon settings. Please try again"
     }
   },
   "mcp": {
@@ -1553,6 +1565,8 @@
       "finished": "Marathon is over"
     },
     "total": "Days completed: {n}",
+    "communityWords": "Learned {n, plural, one {# word} other {# words}} together",
+    "guestMerged": "Saved your progress for {n, plural, one {# day} other {# days}} to your account",
     "streak": "Streak: {n, plural, one {# day} other {# days}}",
     "notice": {
       "forgiven": "You missed a day yesterday. We used a forgiveness day — your streak is safe (1 per week)",
@@ -1662,7 +1676,10 @@
       "copied": "Result copied",
       "loginSave": "Sign in to save",
       "failed": "Could not check the answers. Please try again",
-      "loadFailed": "No connection. Retry"
+      "loadFailed": "No connection. Retry",
+      "feedbackTitle": "Answer review",
+      "rightAnswer": "correct: {answer}",
+      "skipped": "skipped"
     },
     "cardLink": "Make a card for your family",
     "districts": {

@@ -46,7 +46,13 @@ function Toggle({
   );
 }
 
-export function EmailNotifications() {
+export function EmailNotifications({
+  syncKey = 0,
+  onProductNewsChange,
+}: {
+  syncKey?: number;
+  onProductNewsChange?: () => void;
+} = {}) {
   const t = useTranslations('account.notifications');
   const locale = useLocale();
   const [prefs, setPrefs] = useState<EmailPreferences | null>(null);
@@ -58,7 +64,7 @@ export function EmailNotifications() {
     getEmailPreferences()
       .then(setPrefs)
       .catch(() => setFailed(true));
-  }, []);
+  }, [syncKey]);
 
   async function toggle(category: EmailCategory, value: boolean): Promise<void> {
     if (!prefs) return;
@@ -68,6 +74,7 @@ export function EmailNotifications() {
     setBusy(true);
     try {
       setPrefs(await updateEmailPreferences({ [category]: value, locale, source: 'profile' }));
+      if (category === 'product_news') onProductNewsChange?.();
     } catch {
       setPrefs(previous);
       setSaveError(true);

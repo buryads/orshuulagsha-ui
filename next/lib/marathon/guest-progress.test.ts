@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
+  clearGuestFinal,
+  GUEST_FINAL_KEY,
   GUEST_PROGRESS_KEY,
   pendingGuestDays,
+  readGuestFinal,
   readGuestProgress,
   removeGuestDay,
   replayGuestDays,
+  replayGuestFinal,
   saveGuestDay,
+  saveGuestFinal,
 } from './guest-progress';
 
 function memoryStore() {
@@ -69,5 +74,24 @@ describe('guest marathon progress', () => {
     expect(sent).toEqual([1, 2, 3]);
     expect(count).toBe(1);
     expect(pendingGuestDays('ny', store).map((d) => d.day)).toEqual([2, 3]);
+  });
+
+  it('stores, replays and clears guest final dictation attempt', async () => {
+    const store = memoryStore();
+    saveGuestFinal('ny', { seed: 'abc123', answers: { f1: 'ответ', f2: null } }, store);
+    expect(readGuestFinal('ny', store)).toEqual({ seed: 'abc123', answers: { f1: 'ответ', f2: null } });
+
+    const notSaved = await replayGuestFinal('ny', async () => ({ saved: false }), store);
+    expect(notSaved).toBe(false);
+    expect(readGuestFinal('ny', store)).not.toBeNull();
+
+    const saved = await replayGuestFinal('ny', async () => ({ saved: true }), store);
+    expect(saved).toBe(true);
+    expect(readGuestFinal('ny', store)).toBeNull();
+    expect(store.getItem(GUEST_FINAL_KEY)).toBeNull();
+
+    saveGuestFinal('ny', { seed: 'xyz', answers: { f1: 'ok' } }, store);
+    clearGuestFinal('ny', store);
+    expect(store.getItem(GUEST_FINAL_KEY)).toBeNull();
   });
 });

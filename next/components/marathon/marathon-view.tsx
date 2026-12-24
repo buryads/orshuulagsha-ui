@@ -1,11 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { postAnswers, type MarathonEvent } from '@/lib/api/events';
+import { postAnswers, postFinalAnswers, type MarathonEvent } from '@/lib/api/events';
 import { defaultDay, formatDate, selectableDay } from '@/lib/marathon/days';
-import { pendingGuestDays, replayGuestDays } from '@/lib/marathon/guest-progress';
+import { pendingGuestDays, replayGuestDays, replayGuestFinal } from '@/lib/marathon/guest-progress';
 import { useCurrentUser } from '@/lib/use-current-user';
 import { AudioButton } from './audio-button';
 import { DayQuiz } from './day-quiz';
@@ -62,26 +62,59 @@ function EventScreen({ event, reload }: { event: MarathonEvent; reload: () => vo
   const { signedIn, ready } = useCurrentUser();
   const [selected, setSelected] = useState<number | null>(() => defaultDay(event));
   const [justJoined, setJustJoined] = useState(false);
+  const [guestDays, setGuestDays] = useState<number[]>(() => pendingGuestDays(event.slug).map((d) => d.day));
+  const [mergedCount, setMergedCount] = useState(0);
+  const replayingDays = useRef(false);
+  const replayingFinal = useRef(false);
   const me = event.me;
   const joined = !!me?.joined;
 
-  const replay = useCallback(async () => {
-    if (pendingGuestDays(event.slug).length === 0) return;
-    const count = await replayGuestDays(event.slug, (day, answers) => postAnswers(event.slug, day, answers));
-    if (count > 0) reload();
+  const replayDays = useCallback(async () => {
+    if (replayingDays.current || pendingGuestDays(event.slug).length === 0) return;
+    replayingDays.current = true;
+    try {
+      const count = await replayGuestDays(event.slug, (day, answers) => postAnswers(event.slug, day, answers));
+      setGuestDays(pendingGuestDays(event.slug).map((d) => d.day));
+      if (count > 0) {
+        setMergedCount((prev) => prev + count);
+        reload();
+      }
+    } finally {
+      replayingDays.current = false;
+    }
+  }, [event.slug, reload]);
+
+  const replayFinal = useCallback(async () => {
+    if (replayingFinal.current) return;
+    replayingFinal.current = true;
+    try {
+      const saved = await replayGuestFinal(event.slug, ({ seed, answers }) =>
+        postFinalAnswers(event.slug, answers, seed),
+      );
+      if (saved) reload();
+    } finally {
+      replayingFinal.current = false;
+    }
   }, [event.slug, reload]);
 
   useEffect(() => {
-    if (ready && signedIn && joined) void replay();
-  }, [ready, signedIn, joined, replay]);
+    if (ready && signedIn) void replayDays();
+  }, [ready, signedIn, replayDays]);
+
+  useEffect(() => {
+    if (ready && signedIn && joined) void replayFinal();
+  }, [ready, signedIn, joined, replayFinal]);
 
   const onJoined = () => {
     setJustJoined(true);
-    void replay().finally(reload);
+    void Promise.all([replayDays(), replayFinal()]).finally(reload);
   };
 
   const day = event.days.find((d) => d.n === selected) ?? null;
-  const completed = me?.completed ?? [];
+  const completed = signedIn
+    ? (me?.completed ?? [])
+    : Array.from(new Set([...(me?.completed ?? []), ...guestDays]));
+  const wordsLearned = event.total_words_learned ?? event.total_days_completed;
   const loginHref = `/signin?next=${encodeURIComponent(`/${locale}/marathon`)}`;
   const stateLine =
     event.state === 'upcoming'
@@ -96,8 +129,26 @@ function EventScreen({ event, reload }: { event: MarathonEvent; reload: () => vo
         <h1 style={{ fontSize: 30, fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>{t('title')}</h1>
         <p style={{ margin: 0, color: 'var(--text-muted)', fontWeight: 600 }}>
           {stateLine}
-          {event.state !== 'upcoming' && ` · ${t('total', { n: event.total_days_completed.toLocaleString(locale) })}`}
         </p>
+        {event.state !== 'upcoming' && (
+          <p
+            data-testid="marathon-community-counter"
+            style={{
+              margin: '4px 0 0',
+              display: 'inline-flex',
+              alignSelf: 'flex-start',
+              padding: '6px 12px',
+              borderRadius: 999,
+              background: 'var(--primary-50)',
+              border: '1px solid var(--primary-200)',
+              color: 'var(--primary-900)',
+              fontSize: 14,
+              fontWeight: 700,
+            }}
+          >
+            {t('communityWords', { n: wordsLearned })}
+          </p>
+        )}
         {joined && me && event.state !== 'upcoming' && (
           <p style={{ margin: 0, fontWeight: 700 }}>{t('streak', { n: me.streak })}</p>
         )}
@@ -109,6 +160,12 @@ function EventScreen({ event, reload }: { event: MarathonEvent; reload: () => vo
           </div>
         )}
       </header>
+
+      {mergedCount > 0 && (
+        <p role="status" className="card" style={{ margin: 0, padding: '12px 16px', fontWeight: 600 }}>
+          {t('guestMerged', { n: mergedCount })}
+        </p>
+      )}
 
       {me?.notice && (
         <p role="status" className="card" style={{ margin: 0, padding: '12px 16px' }}>
@@ -176,6 +233,7 @@ function EventScreen({ event, reload }: { event: MarathonEvent; reload: () => vo
                     day={day.n}
                     signedIn={signedIn}
                     onSaved={reload}
+                    onGuestSaved={(d) => setGuestDays((prev) => (prev.includes(d) ? prev : [...prev, d]))}
                   />
                 </>
               ) : day.status === 'locked' ? (
@@ -208,11 +266,13 @@ function QuizToggle({
   day,
   signedIn,
   onSaved,
+  onGuestSaved,
 }: {
   slug: string;
   day: number;
   signedIn: boolean;
   onSaved: () => void;
+  onGuestSaved?: (day: number) => void;
 }): ReactElement {
   const t = useTranslations('marathon.day');
   const [open, setOpen] = useState(false);
@@ -225,5 +285,5 @@ function QuizToggle({
       </div>
     );
   }
-  return <DayQuiz slug={slug} day={day} signedIn={signedIn} onSaved={onSaved} />;
+  return <DayQuiz slug={slug} day={day} signedIn={signedIn} onSaved={onSaved} onGuestSaved={onGuestSaved} />;
 }
