@@ -18,7 +18,7 @@ import { getUnseenWordRequestCount } from '@/lib/api/word-requests';
 import { WORD_REQUESTS_SEEN_EVENT } from '@/lib/word-requests';
 
 type NavItem = {
-  id: 'home' | 'learn' | 'dictionary' | 'names' | 'packs' | 'quiz' | 'corpus' | 'ai' | 'explain';
+  id: 'home' | 'learn' | 'dictionary' | 'names' | 'packs' | 'quiz' | 'games' | 'corpus' | 'ai' | 'explain';
   href: string;
   authOnly?: boolean;
   learnOnly?: boolean;
@@ -32,6 +32,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { id: 'corpus', href: '/corpus' },
   { id: 'packs', href: '/packs' },
   { id: 'quiz', href: '/quiz' },
+  { id: 'games', href: '/games' },
   { id: 'ai', href: '/ai' },
   { id: 'explain', href: '/explain', authOnly: true },
 ];
