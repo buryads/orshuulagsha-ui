@@ -7,11 +7,12 @@ import {
 } from './wordle';
 
 describe('wordle helpers', () => {
-  it('includes Buryat letters Ө, Ү, Һ in keyboard layout', () => {
+  it('includes Buryat letters Ө, Ү, Һ and Ё in keyboard layout', () => {
     const allKeys = BURYAT_KEYBOARD_ROWS.flat();
     expect(allKeys).toContain('Ө');
     expect(allKeys).toContain('Ү');
     expect(allKeys).toContain('Һ');
+    expect(allKeys).toContain('Ё');
   });
 
   it('normalizes Russian and Buryat Cyrillic physical keys and rejects Latin', () => {
