@@ -8,6 +8,8 @@ on:
 env:
   IMAGE_NAME: acrossoffwest/buryads-ui-next
   API_BASE_URL: https://tt.buryads.com
+  # Flip to https://buryads.com at domain cutover
+  SITE_URL: https://next.buryads.com
 
 jobs:
   build:
@@ -52,6 +54,7 @@ jobs:
           push: true
           build-args: |
             NEXT_PUBLIC_API_BASE_URL=${{ env.API_BASE_URL }}
+            NEXT_PUBLIC_SITE_URL=${{ env.SITE_URL }}
           tags: |
             ${{ env.IMAGE_NAME }}:${{ env.TAG_NAME }}
             ${{ env.IMAGE_NAME }}:latest
