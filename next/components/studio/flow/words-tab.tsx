@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { AudioRecorder } from '@/components/audio/audio-recorder';
 import { Field } from '@/components/studio/field';
+import type { Recording } from '@/lib/api/studio';
 import {
   agreeWordRequest,
   answerWordRequest,
@@ -65,6 +67,7 @@ export function WordsTab({
 
   const [values, setValues] = useState<string[]>(EMPTY_DRAFT.translations);
   const [example, setExample] = useState('');
+  const [audio, setAudio] = useState<Recording | null>(null);
   const [alt, setAlt] = useState(false);
   const [menu, setMenu] = useState(false);
   const [typo, setTypo] = useState(false);
@@ -78,6 +81,7 @@ export function WordsTab({
     const draft = readDraft(sessionStorageOrNull(), key);
     setValues(draft.translations);
     setExample(draft.example);
+    setAudio(null);
     setAlt(false);
     setMenu(false);
     setTypo(false);
@@ -127,13 +131,18 @@ export function WordsTab({
     setFailure(null);
     setUndo(null);
     try {
-      await answerWordRequest(item.id, { translations, ...(ex ? { example: ex } : {}) });
+      await answerWordRequest(item.id, {
+        translations,
+        ...(ex ? { example: ex } : {}),
+        ...(audio ? { audio_uuid: audio.uuid } : {}),
+      });
     } catch {
       setPending(null);
       setFailure('send');
       return;
     }
     clearDraft(sessionStorageOrNull(), item.item_key);
+    setAudio(null);
     setRestored(null);
     setPending(null);
     onToast(t('words.sent'));
@@ -161,6 +170,7 @@ export function WordsTab({
       return;
     }
     clearDraft(sessionStorageOrNull(), item.item_key);
+    setAudio(null);
     setRestored(null);
     setPending(null);
     onToast(t('words.agreed'));
@@ -359,6 +369,15 @@ export function WordsTab({
             }}
           >
             <div>{t('words.suggestion', { translation: item.suggestion.translation })}</div>
+            {item.suggestion.audio_url && (
+              <audio
+                controls
+                preload="none"
+                src={item.suggestion.audio_url}
+                data-testid="words-suggestion-audio"
+                style={{ width: '100%', maxWidth: 320, height: 36 }}
+              />
+            )}
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <button
                 type="button"
@@ -421,6 +440,19 @@ export function WordsTab({
               placeholder={t('words.example')}
               testId="words-example"
             />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+                {t('words.voiceLabel')}
+              </span>
+              <AudioRecorder
+                ownerType="word_request"
+                ownerId={item.id}
+                text={item.direction === 'bur2ru' ? item.query : translations[0] || item.query}
+                recording={audio}
+                onSaved={(rec) => setAudio(rec)}
+                onDeleted={() => setAudio(null)}
+              />
+            </div>
           </div>
         )}
 

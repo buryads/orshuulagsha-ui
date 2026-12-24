@@ -51,10 +51,47 @@ describe('words flow API', () => {
 
   it('posts answers to the word request', async () => {
     apiCall.mockResolvedValue({ data: { status: 'answered' } });
-    await answerWordRequest(7, { translations: ['сагаан', 'цагаан'], example: 'пример' });
-    expect(apiCall).toHaveBeenCalledWith('POST', '/api/studio/word-requests/7/answer', {
-      data: { translations: ['сагаан', 'цагаан'], example: 'пример' },
+    await answerWordRequest(7, {
+      translations: ['сагаан', 'цагаан'],
+      example: 'пример',
+      audio_uuid: '11111111-2222-3333-4444-555555555555',
     });
+    expect(apiCall).toHaveBeenCalledWith('POST', '/api/studio/word-requests/7/answer', {
+      data: {
+        translations: ['сагаан', 'цагаан'],
+        example: 'пример',
+        audio_uuid: '11111111-2222-3333-4444-555555555555',
+      },
+    });
+  });
+
+  it('preserves search_count and suggestion audio_url from flow next', async () => {
+    apiCall.mockResolvedValue({
+      data: {
+        key: 'wr:9',
+        kind: 'word_request',
+        id: 9,
+        query: 'һүн',
+        direction: 'bur2ru',
+        demand: 2,
+        search_count: 14,
+        contexts: [],
+        suggestion: {
+          id: 55,
+          translation: 'молоко',
+          example: null,
+          moderator_edited: false,
+          confirmations: 1,
+          audio_uuid: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
+          audio_url: 'https://api.buryads.com/api/audio/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
+        },
+        moderator_note: null,
+      },
+      meta: { remaining: 1, from_skipped: false },
+    });
+    const res = await getFlowNext('words');
+    expect(res.item?.search_count).toBe(14);
+    expect(res.item?.suggestion?.audio_url).toContain('aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee');
   });
 
   it('posts agreement with the suggestion id', async () => {

@@ -22,6 +22,7 @@ export interface WordRequestLookup {
     reject_hint: string | null;
     hint_slug: string | null;
     word_slug: string | null;
+    audio_url?: string | null;
     following: boolean;
   } | null;
 }
@@ -52,6 +53,7 @@ export interface MyWordRequest {
   reject_hint: string | null;
   hint_slug: string | null;
   word_slug: string | null;
+  audio_url?: string | null;
   unseen: boolean;
   created_at: string;
 }

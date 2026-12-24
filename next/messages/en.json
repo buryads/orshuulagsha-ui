@@ -1180,6 +1180,7 @@
         "translation": "Translation",
         "addValue": "+ Add a value",
         "example": "Example (optional)",
+        "voiceLabel": "Pronunciation (optional)",
         "send": "Send for review",
         "sent": "Sent for review. +2 points after approval",
         "sendFailed": "Could not send. Try again",
