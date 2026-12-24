@@ -169,6 +169,7 @@ export function AliasGame() {
   useEffect(() => {
     if (phase !== 'playing') return;
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat) return;
       if (e.key === 'ArrowRight' || e.key === 'Enter') {
         e.preventDefault();
         advanceCard(true);

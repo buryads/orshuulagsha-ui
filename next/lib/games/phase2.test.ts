@@ -38,8 +38,8 @@ describe('phase2 game helpers', () => {
     expect(calculateBombPartyPoints(12, 20)).toBe(22);
   });
 
-  it('formats daily puzzle key as daily:YYYY-MM-DD', () => {
-    const key = todayDailyPuzzleKey(new Date(2026, 11, 24));
-    expect(key).toBe('daily:2026-12-24');
+  it('formats daily puzzle key as UTC daily:YYYY-MM-DD', () => {
+    const key = todayDailyPuzzleKey(new Date('2026-12-24T01:30:00+08:00'));
+    expect(key).toBe('daily:2026-12-23');
   });
 });

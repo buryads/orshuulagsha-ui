@@ -157,7 +157,7 @@ export function BombPartyGame() {
   ]);
 
   useEffect(() => {
-    if (phase !== 'playing' || loadingPrompt || !prompt) return;
+    if (phase !== 'playing' || loadingPrompt || checking || !prompt) return;
     if (timeLeft <= 0) {
       handleBombExplode();
       return;
@@ -172,7 +172,7 @@ export function BombPartyGame() {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [phase, loadingPrompt, prompt, timeLeft, handleBombExplode]);
+  }, [phase, loadingPrompt, checking, prompt, timeLeft, handleBombExplode]);
 
   const insertQuickChar = (ch: string) => {
     const el = inputRef.current;
