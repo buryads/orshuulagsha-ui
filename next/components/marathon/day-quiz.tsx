@@ -12,13 +12,14 @@ interface DayQuizProps {
   day: number;
   signedIn: boolean;
   onSaved: () => void;
+  onGuestSaved?: (day: number) => void;
 }
 
 const PROMPT_KEY = { audio_ru: 'promptAudio', bur_ru: 'promptBurRu', ru_bur: 'promptRuBur' } as const;
 
 type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; questions: QuizQuestion[] };
 
-export function DayQuiz({ slug, day, signedIn, onSaved }: DayQuizProps): ReactElement {
+export function DayQuiz({ slug, day, signedIn, onSaved, onGuestSaved }: DayQuizProps): ReactElement {
   const t = useTranslations('marathon.quiz');
   const locale = useLocale();
   const [load, setLoad] = useState<Load>({ status: 'loading' });
@@ -61,7 +62,10 @@ export function DayQuiz({ slug, day, signedIn, onSaved }: DayQuizProps): ReactEl
     try {
       const res = await postAnswers(slug, day, picked);
       setResult(res);
-      if (!signedIn && res.passed) saveGuestDay(slug, day, picked);
+      if (!signedIn && res.passed) {
+        saveGuestDay(slug, day, picked);
+        onGuestSaved?.(day);
+      }
       if (res.saved) onSaved();
     } catch {
       setSendFailed(true);
