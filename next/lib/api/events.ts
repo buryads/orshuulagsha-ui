@@ -44,6 +44,8 @@ export interface MarathonEvent {
   today: number | null;
   team_min_size: number;
   total_days_completed: number;
+  total_words_learned?: number;
+  participants_count?: number;
   greetings_available: boolean;
   days: EventDayInfo[];
   final: { open: boolean; opens_on: string | null };
@@ -72,6 +74,13 @@ export interface JoinInput {
   goal: Goal;
   timezone: string;
   district?: string;
+  product_news?: boolean;
+}
+
+export interface UpdateEventMeInput {
+  goal?: Goal;
+  timezone?: string;
+  district?: string | null;
   product_news?: boolean;
 }
 
@@ -108,6 +117,7 @@ export interface FinalResult {
   ready: boolean;
   best: number | null;
   saved: boolean;
+  results?: Record<string, { correct: boolean; answer: string }>;
 }
 
 export function browserTimezone(): string {
@@ -148,6 +158,11 @@ export async function postAnswers(
 
 export async function joinEvent(slug: string, input: JoinInput): Promise<EventMe> {
   const body = await apiCall<DataEnvelope<EventMe>>('POST', `/api/events/${slug}/join`, { data: input });
+  return body.data;
+}
+
+export async function updateEventMe(slug: string, input: UpdateEventMeInput): Promise<EventMe> {
+  const body = await apiCall<DataEnvelope<EventMe>>('PATCH', `/api/events/${slug}/me`, { data: input });
   return body.data;
 }
 
