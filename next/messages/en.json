@@ -15,7 +15,8 @@
     "ai": "AI",
     "explain": "Explain",
     "learn": "Learn",
-    "studio": "Studio"
+    "studio": "Studio",
+    "games": "Games"
   },
   "auth": {
     "signIn": "Sign in to your account",
@@ -132,7 +133,8 @@
       "packs": "Flashcards",
       "changes": "What's new",
       "help": "Help the project",
-      "privacy": "Policy and license"
+      "privacy": "Policy and license",
+      "games": "Games"
     },
     "tools": {
       "keyboard": "Keyboard layouts (GitHub)",
@@ -581,42 +583,42 @@
       "Share words, dialects and examples"
     ],
     "helpNote": "All you need is a phone or a computer. Even 10 minutes a day helps.",
-  "form": {
-    "title": "I want to help",
-    "text": "Leave a request — we will message you on Telegram and give you access to the studio.",
-    "name": "What should we call you",
-    "telegram": "Your Telegram",
-    "telegramHint": "For example, @username",
-    "helpTypes": "How you want to help",
-    "voice": "Record phrases",
-    "review": "Check lessons",
-    "words": "Share words and examples",
-    "other": "Other",
-    "about": "About you (optional)",
-    "aboutHint": "Where you are from, which dialect you know",
-    "privacy": "We use contacts only to get in touch with you.",
-    "usageTitle": "How we use your contribution",
-    "usage": [
-      "Your voice, words and lesson corrections will become part of buryads.com and will be open to everyone under the CC BY 4.0 license. Attribution: \"buryads.com and contributors\".",
-      "Your contacts (name and Telegram) are never published. We use them only to get in touch with you.",
-      "To delete your data or recordings, send an application on the \"Help the project\" page with the note \"delete\" in the \"About you\" field, or reply to us on Telegram. We will delete everything within 30 days."
-    ],
-    "licenseLink": "CC BY 4.0 license",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.en",
-    "consentBefore": "I agree to the terms and the CC BY 4.0 license, see ",
-    "consentLink": "Policy and license",
-    "errConsent": "Agreement to the terms is required",
-    "submit": "Send request",
-    "sending": "Sending...",
-    "successTitle": "Thank you, you are wonderful!",
-    "successText": "Request received. We will message you on Telegram soon.",
-    "errName": "Enter your name",
-    "errTelegram": "Enter Telegram: 4 to 32 characters, Latin letters, digits and _",
-    "errHelp": "Choose at least one option",
-    "errAbout": "No more than 1000 characters",
-    "errServer": "Could not send the request. Please try later",
-    "errThrottle": "Too many attempts. Please try later"
-  }
+    "form": {
+      "title": "I want to help",
+      "text": "Leave a request — we will message you on Telegram and give you access to the studio.",
+      "name": "What should we call you",
+      "telegram": "Your Telegram",
+      "telegramHint": "For example, @username",
+      "helpTypes": "How you want to help",
+      "voice": "Record phrases",
+      "review": "Check lessons",
+      "words": "Share words and examples",
+      "other": "Other",
+      "about": "About you (optional)",
+      "aboutHint": "Where you are from, which dialect you know",
+      "privacy": "We use contacts only to get in touch with you.",
+      "usageTitle": "How we use your contribution",
+      "usage": [
+        "Your voice, words and lesson corrections will become part of buryads.com and will be open to everyone under the CC BY 4.0 license. Attribution: \"buryads.com and contributors\".",
+        "Your contacts (name and Telegram) are never published. We use them only to get in touch with you.",
+        "To delete your data or recordings, send an application on the \"Help the project\" page with the note \"delete\" in the \"About you\" field, or reply to us on Telegram. We will delete everything within 30 days."
+      ],
+      "licenseLink": "CC BY 4.0 license",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.en",
+      "consentBefore": "I agree to the terms and the CC BY 4.0 license, see ",
+      "consentLink": "Policy and license",
+      "errConsent": "Agreement to the terms is required",
+      "submit": "Send request",
+      "sending": "Sending...",
+      "successTitle": "Thank you, you are wonderful!",
+      "successText": "Request received. We will message you on Telegram soon.",
+      "errName": "Enter your name",
+      "errTelegram": "Enter Telegram: 4 to 32 characters, Latin letters, digits and _",
+      "errHelp": "Choose at least one option",
+      "errAbout": "No more than 1000 characters",
+      "errServer": "Could not send the request. Please try later",
+      "errThrottle": "Too many attempts. Please try later"
+    }
   },
   "privacy": {
     "metaTitle": "Policy and license",
@@ -1733,6 +1735,79 @@
       "learn": "Learn Buryat",
       "marathon": "The Sagaalgan marathon is on now — join in",
       "loadFailed": "Could not load the card. Retry"
+    }
+  },
+  "games": {
+    "title": "Buryat Language Games",
+    "subtitle": "Word games built natively into buryads.com with unified auth, XP, streaks, and leaderboard.",
+    "status": {
+      "native": "Native · XP",
+      "comingSoon": "Native soon"
+    },
+    "banner": {
+      "signedInTitle": "{xp} XP · Level {level}",
+      "signedInSubtitle": "Games played: {played} · Game XP: +{gameXp} · Streak: {streak}",
+      "guestTitle": "Play & earn unified XP",
+      "guestSubtitle": "Sign in to save your game stats, keep your daily streak, and climb the leaderboard.",
+      "signInCta": "Sign in",
+      "leaderboard": "Leaderboard"
+    },
+    "actions": {
+      "playNow": "Play now",
+      "openLegacy": "Open legacy version"
+    },
+    "stats": {
+      "played": "Played",
+      "winRate": "Win rate",
+      "streak": "Streak"
+    },
+    "cards": {
+      "wordle": {
+        "title": "Wordle (Үгэ тааха)",
+        "description": "Guess the 5-letter Buryat word in 6 tries. Daily puzzle and unlimited practice with a Buryat Cyrillic keyboard (Ө, Ү, Һ)."
+      },
+      "alias": {
+        "title": "Alias",
+        "description": "Team party game where players explain Buryat words to each other without saying the word itself. Native port planned for Phase 2."
+      },
+      "bombparty": {
+        "title": "BombParty",
+        "description": "Fast-paced explosive word game: type a Buryat word containing the prompt before the bomb goes off."
+      },
+      "scribble": {
+        "title": "Scribble",
+        "description": "Real-time multiplayer drawing and guessing game with Buryat word packs."
+      }
+    },
+    "wordle": {
+      "subtitle": "Guess the 5-letter Buryat word in 6 tries.",
+      "modes": {
+        "daily": "Daily",
+        "practice": "Practice"
+      },
+      "backToHub": "All games",
+      "loading": "Loading puzzle…",
+      "alreadyPlayedToday": "You already completed today’s daily puzzle!",
+      "playPractice": "Play practice mode",
+      "revealedWord": "Word",
+      "openInDictionary": "Open in dictionary",
+      "share": "Share",
+      "copied": "Copied!",
+      "nextWord": "Next word",
+      "keyboardHint": "Physical Cyrillic keyboard and on-screen Ө, Ү, Һ keys are supported.",
+      "yourStats": "Your Wordle stats",
+      "guestXpHint": "You would have earned +{xp} XP for this game. Sign in to save progress.",
+      "result": {
+        "won": "Great job! Solved in {attempts} of 6 tries.",
+        "lost": "Out of tries — give another word a shot!"
+      },
+      "errors": {
+        "notEnoughLetters": "Enter 5 letters",
+        "wordNotFound": "Word not found in dictionary",
+        "submitFailed": "Could not check guess. Please try again.",
+        "loadFailed": "Failed to load puzzle.",
+        "copyFailed": "Failed to copy result."
+      }
     }
   }
 }
