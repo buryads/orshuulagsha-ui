@@ -27,6 +27,7 @@ const GAMES: readonly GameCardConfig[] = [
   },
   {
     id: 'alias',
+    nativeHref: '/games/alias',
     legacyHref: 'https://alias.games.buryads.com/',
     accent: 'var(--primary)',
     accentSoft: 'var(--primary-50)',
@@ -34,6 +35,7 @@ const GAMES: readonly GameCardConfig[] = [
   },
   {
     id: 'bombparty',
+    nativeHref: '/games/bombparty',
     legacyHref: 'https://bombparty.games.buryads.com/',
     accent: 'var(--tertiary)',
     accentSoft: 'var(--tertiary-soft)',
@@ -201,7 +203,7 @@ export function GamesHub() {
                       fontSize: 12,
                     }}
                   >
-                    {isNative ? t('status.native') : t('status.comingSoon')}
+                    {isNative ? t('status.native') : t('status.phase3')}
                   </span>
                 </div>
 

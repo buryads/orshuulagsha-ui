@@ -1760,7 +1760,8 @@
     "subtitle": "Word games built natively into buryads.com with unified auth, XP, streaks, and leaderboard.",
     "status": {
       "native": "Native · XP",
-      "comingSoon": "Native soon"
+      "comingSoon": "Native soon",
+      "phase3": "Phase 3 · Realtime"
     },
     "banner": {
       "signedInTitle": "{xp} XP · Level {level}",
@@ -1786,7 +1787,7 @@
       },
       "alias": {
         "title": "Alias",
-        "description": "Team party game where players explain Buryat words to each other without saying the word itself. Native port planned for Phase 2."
+        "description": "Pass-and-play team game for explaining Buryat words on one screen (2–4 teams, timer & translation hints)."
       },
       "bombparty": {
         "title": "BombParty",
@@ -1794,7 +1795,7 @@
       },
       "scribble": {
         "title": "Scribble",
-        "description": "Real-time multiplayer drawing and guessing game with Buryat word packs."
+        "description": "Real-time multiplayer drawing and guessing game with Buryat word packs (Phase 3)."
       }
     },
     "wordle": {
@@ -1825,6 +1826,86 @@
         "submitFailed": "Could not check guess. Please try again.",
         "loadFailed": "Failed to load puzzle.",
         "copyFailed": "Failed to copy result."
+      }
+    },
+    "alias": {
+      "subtitle": "Team word-explaining party game. Describe Buryat words to your team without using root words!",
+      "teamDefault": "Team",
+      "targetBadge": "Target: {target} pts",
+      "loading": "Loading words…",
+      "setup": {
+        "teamCount": "Number of teams",
+        "roundDuration": "Round timer",
+        "targetScore": "Target score",
+        "wordLang": "Card language",
+        "langBur": "Buryat words",
+        "langRu": "Russian words",
+        "start": "Start game"
+      },
+      "ready": {
+        "upNext": "Up next",
+        "instruction": "Hand the device to the clue-giver. Your team has {seconds} seconds to guess as many words as possible.",
+        "startRound": "Start round ({seconds}s)"
+      },
+      "playing": {
+        "showHint": "Show hint",
+        "skip": "Skip",
+        "guessed": "Guessed +1",
+        "roundScore": "Round: {guessed} of {total}",
+        "shortcuts": "Enter / → guessed · Space / ← skip"
+      },
+      "summary": {
+        "title": "Round summary — {team}",
+        "tapToToggle": "Tap any word to toggle its score.",
+        "noWords": "No words were played this round.",
+        "nextTurn": "Next team",
+        "finishGame": "Finish game"
+      },
+      "finished": {
+        "winner": "Winner",
+        "tie": "It’s a tie!",
+        "playAgain": "Play again"
+      },
+      "errors": {
+        "loadFailed": "Could not load Alias word deck. Please try again."
+      }
+    },
+    "bombparty": {
+      "subtitle": "Solo timed survival: type a valid Buryat word containing the prompt syllable before the bomb explodes!",
+      "modes": {
+        "practice": "Survival",
+        "daily": "Daily run"
+      },
+      "intro": {
+        "title": "Defuse the bomb with words!",
+        "description": "You have 3 lives. For each prompt syllable, enter a valid Buryat word containing it before the timer hits zero. Longer words and streaks award bonus points and XP.",
+        "start": "Start survival"
+      },
+      "hud": {
+        "lives": "Lives",
+        "words": "Words",
+        "score": "Score"
+      },
+      "inputPlaceholder": "Type a Buryat word…",
+      "submit": "Check",
+      "quickKeys": "Buryat letters",
+      "boom": "Boom! Time ran out — lost 1 life.",
+      "reasons": {
+        "invalid_word": "Use Buryat Cyrillic letters only (at least 2 letters)",
+        "missing_syllable": "Word must contain the prompt syllable",
+        "already_used": "You already used that word in this run",
+        "word_not_found": "Word not found in dictionary"
+      },
+      "gameover": {
+        "title": "Game over!",
+        "subtitle": "Total words named: {words}",
+        "bestStreak": "Best streak",
+        "playedWords": "Words played in this run",
+        "playAgain": "Play again"
+      },
+      "errors": {
+        "loadFailed": "Could not load the next syllable.",
+        "checkFailed": "Could not check word. Please try again."
       }
     }
   }
