@@ -8,7 +8,7 @@ export interface WordleRow {
 export const BURYAT_KEYBOARD_ROWS: readonly (readonly string[])[] = [
   ['Й', 'Ө', 'Ц', 'У', 'К', 'Е', 'Н', 'Г', 'Ш', 'Ү', 'Щ', 'З', 'Х', 'Ъ'],
   ['Һ', 'Ф', 'Ы', 'В', 'А', 'П', 'Р', 'О', 'Л', 'Д', 'Ж', 'Э'],
-  ['ENTER', 'Я', 'Ч', 'С', 'М', 'И', 'Т', 'Ь', 'Б', 'Ю', 'DELETE'],
+  ['ENTER', 'Ё', 'Я', 'Ч', 'С', 'М', 'И', 'Т', 'Ь', 'Б', 'Ю', 'DELETE'],
 ];
 
 const BURYAT_LETTER_RE = /^[А-ЯЁҮӨҺ]$/u;
