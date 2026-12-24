@@ -132,6 +132,15 @@ export function AskExpert({ query, direction }: AskExpertProps): ReactElement {
       return (
         <>
           <p style={{ margin: 0, fontSize: 14 }}>{t('inDictionary')}</p>
+          {request?.audio_url && (
+            <audio
+              controls
+              preload="none"
+              src={request.audio_url}
+              data-testid="ask-request-audio"
+              style={{ height: 32, maxWidth: 240 }}
+            />
+          )}
           <Link href={`/words/${encodeURIComponent(wordSlug)}`} className="btn btn-primary" style={{ textDecoration: 'none' }}>
             {t('openWord')}
           </Link>

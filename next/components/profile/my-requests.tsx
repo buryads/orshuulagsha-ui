@@ -126,7 +126,16 @@ export function MyRequests(): ReactElement {
 
   function renderActions(item: MyWordRequest): ReactElement {
     return (
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        {item.audio_url && (
+          <audio
+            controls
+            preload="none"
+            src={item.audio_url}
+            data-testid="my-request-audio"
+            style={{ height: 32, maxWidth: 220 }}
+          />
+        )}
         {item.status === 'added' && item.word_slug && (
           <Link
             href={`/words/${encodeURIComponent(item.word_slug)}`}

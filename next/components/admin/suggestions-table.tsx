@@ -55,13 +55,16 @@ interface WordRequestRowProps {
   onCreated: (created: Created) => void;
 }
 
-type RowMode = 'idle' | 'editing' | 'rejecting';
+type RowMode = 'idle' | 'editing' | 'rejecting' | 'linking';
 
 function WordRequestRow({ row, onChange, onRemove, onCreated }: WordRequestRowProps) {
   const [mode, setMode] = useState<RowMode>('idle');
   const [translation, setTranslation] = useState(row.translation);
   const [example, setExample] = useState(row.example ?? '');
   const [reason, setReason] = useState('');
+  const [linkQuery, setLinkQuery] = useState('');
+  const [linkResults, setLinkResults] = useState<CreatedWord[] | null>(null);
+  const [searching, setSearching] = useState(false);
   const [busy, setBusy] = useState(false);
   const [rowError, setRowError] = useState<string | null>(null);
   const [duplicate, setDuplicate] = useState<{ id: number; slug: string } | null>(
@@ -114,6 +117,36 @@ function WordRequestRow({ row, onChange, onRemove, onCreated }: WordRequestRowPr
     } finally {
       setBusy(false);
     }
+  }
+
+  async function runLinkSearch(q: string) {
+    const trimmed = q.trim();
+    if (!trimmed) {
+      setLinkResults([]);
+      return;
+    }
+    setSearching(true);
+    setRowError(null);
+    try {
+      const found = await admin.searchBurwords(trimmed);
+      setLinkResults(found);
+    } catch {
+      setRowError('Не удалось найти слова.');
+    } finally {
+      setSearching(false);
+    }
+  }
+
+  function startLink() {
+    const initial =
+      row.direction === 'bur2ru'
+        ? query
+        : (row.translation.split(';')[0]?.trim() ?? '');
+    setLinkQuery(initial);
+    setLinkResults(null);
+    setRowError(null);
+    setMode('linking');
+    if (initial) void runLinkSearch(initial);
   }
 
   async function saveEdit() {
@@ -194,6 +227,15 @@ function WordRequestRow({ row, onChange, onRemove, onCreated }: WordRequestRowPr
           <>
             <div>{row.translation}</div>
             {row.example ? <div style={{ fontSize: 12, marginTop: 4 }}>пример: «{row.example}»</div> : null}
+            {row.audio_url ? (
+              <audio
+                controls
+                preload="none"
+                src={row.audio_url}
+                data-testid="suggestion-audio"
+                style={{ marginTop: 8, maxWidth: 260, height: 32, display: 'block' }}
+              />
+            ) : null}
             <div style={{ ...hint, marginTop: 4 }}>{confirmationsLabel(confirmations)}</div>
             {row.moderator_edited ? (
               <span
@@ -242,6 +284,62 @@ function WordRequestRow({ row, onChange, onRemove, onCreated }: WordRequestRowPr
               </button>
             </div>
           </div>
+        ) : isPending && mode === 'linking' ? (
+          <div style={{ display: 'grid', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <input
+                aria-label="Поиск бурятского слова"
+                placeholder="Бурятское слово"
+                value={linkQuery}
+                onChange={(e) => setLinkQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    void runLinkSearch(linkQuery);
+                  }
+                }}
+                style={{ padding: 6, fontSize: 13, flex: 1, minWidth: 120 }}
+              />
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={busy || searching || linkQuery.trim() === ''}
+                onClick={() => void runLinkSearch(linkQuery)}
+              >
+                Найти
+              </button>
+            </div>
+            {searching ? (
+              <span style={hint}>Ищем…</span>
+            ) : linkResults && linkResults.length === 0 ? (
+              <span style={hint}>Ничего не найдено</span>
+            ) : linkResults ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                {linkResults.map((w) => (
+                  <div key={w.id} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <span style={{ flex: 1 }}>{w.name}</span>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      style={{ padding: '4px 10px', fontSize: 12 }}
+                      disabled={busy}
+                      onClick={() => void linkExisting(w.id)}
+                    >
+                      Привязать
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            <button
+              type="button"
+              className="btn btn-secondary"
+              disabled={busy}
+              onClick={() => setMode('idle')}
+            >
+              Отмена
+            </button>
+          </div>
         ) : isPending && mode === 'idle' ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
             <button
@@ -253,6 +351,9 @@ function WordRequestRow({ row, onChange, onRemove, onCreated }: WordRequestRowPr
               Одобрить и создать слово
             </button>
             {approvable ? null : <span style={hint}>Нужен второй знаток</span>}
+            <button type="button" className="btn btn-secondary" disabled={busy} onClick={startLink}>
+              Привязать к существующему
+            </button>
             <button type="button" className="btn btn-secondary" disabled={busy} onClick={startEdit}>
               Изменить
             </button>
