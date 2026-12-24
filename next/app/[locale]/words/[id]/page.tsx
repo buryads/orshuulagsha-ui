@@ -1,8 +1,12 @@
 import type { ReactElement } from 'react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import axios from 'axios';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Breadcrumbs } from '@/components/word/breadcrumbs';
-import { getOneBurWord } from '@/lib/api/words';
+import { getOneBurWord, normalizeWordIdentifier } from '@/lib/api/words';
+import { buildPageAlternates } from '@/lib/site-url';
 import { translateWord } from '@/lib/api/translate';
 import type { TranslateBucketItem, Word } from '@/lib/api/types';
 import { isNoTranslation, splitRemark } from '@/components/home/translation-text';
@@ -18,14 +22,54 @@ function firstUsefulName(item: TranslateBucketItem): string | undefined {
   return undefined;
 }
 
+async function fetchWordSafe(
+  rawId: string,
+): Promise<{ word: Word | null; notFound: boolean }> {
+  try {
+    const word = await getOneBurWord(rawId);
+    return { word, notFound: false };
+  } catch (err) {
+    if (axios.isAxiosError(err) && err.response?.status === 404) {
+      return { word: null, notFound: true };
+    }
+    return { word: null, notFound: false };
+  }
+}
+
+export async function generateMetadata({
+  params,
+}: WordPageProps): Promise<Metadata> {
+  const t = await getTranslations({ locale: params.locale, namespace: 'wordPage' });
+  const { word } = await fetchWordSafe(params.id);
+  const headWord = word?.name?.trim() || normalizeWordIdentifier(params.id);
+  const canonicalSlug = encodeURIComponent(word?.slug ?? normalizeWordIdentifier(params.id));
+  const title = t('metaTitle', { word: headWord });
+  const description = t('metaDescription', { word: headWord });
+
+  return {
+    title,
+    description,
+    alternates: buildPageAlternates(params.locale, `/words/${canonicalSlug}`),
+    openGraph: {
+      title,
+      description,
+      url: `/${params.locale}/words/${canonicalSlug}`,
+    },
+  };
+}
+
 export default async function WordPage({
   params,
 }: WordPageProps): Promise<ReactElement> {
   setRequestLocale(params.locale);
   const t = await getTranslations('wordPage');
-  const data: Word | null = await getOneBurWord(params.id).catch(() => null);
+  const { word: data, notFound: isMissing } = await fetchWordSafe(params.id);
 
-  const headWord = data?.name?.trim() || params.id;
+  if (isMissing) {
+    notFound();
+  }
+
+  const headWord = data?.name?.trim() || normalizeWordIdentifier(params.id);
   const translations = (data?.translations ?? [])
     .map((tr) => tr.name)
     .filter((n) => !isNoTranslation(n));
