@@ -16,6 +16,7 @@ function formatCount(n: number): string {
 export function ExploreHead({ totalCount }: ExploreHeadProps): ReactElement {
   const t = useTranslations('wordBuilder');
   const tf = useTranslations('familyVoice');
+  const tVoices = useTranslations('voices');
   const display = totalCount > 0 ? formatCount(totalCount) : '124 318';
   return (
     <div
@@ -39,6 +40,9 @@ export function ExploreHead({ totalCount }: ExploreHeadProps): ReactElement {
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Link href="/family" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
           <Icon name="mic" size={14} /> {tf('navLabel')}
+        </Link>
+        <Link href="/voices" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
+          <Icon name="globe" size={14} /> {tVoices('navLink')}
         </Link>
         <Link href="/learn/builder" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
           <Icon name="sliders-horizontal" size={14} /> {t('title')}
