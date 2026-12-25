@@ -2007,7 +2007,8 @@
         "wrong_stem": "Different stem",
         "suffix_typo": "Suffix typo",
         "stem_typo": "Typo",
-        "unknown_form": "Unknown form"
+        "unknown_form": "Unknown form",
+        "valid_variant": "Valid variant!"
       }
     }
   }
