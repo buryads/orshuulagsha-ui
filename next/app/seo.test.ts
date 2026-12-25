@@ -16,7 +16,7 @@ describe('SEO metadata routes', () => {
   it('generates robots.txt pointing to NEXT_PUBLIC_SITE_URL sitemap', () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
     const result = robots();
-    expect(result.sitemap).toBe('https://buryads.com/sitemap.xml');
+    expect(result.sitemap).toBe('https://bur.mn/sitemap.xml');
 
     process.env.NEXT_PUBLIC_SITE_URL = 'https://staging.buryads.com/';
     const custom = robots();
@@ -28,10 +28,10 @@ describe('SEO metadata routes', () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
 
-    expect(urls).toContain('https://buryads.com/ru');
-    expect(urls).toContain('https://buryads.com/bur/words');
-    expect(urls).toContain('https://buryads.com/en/songs');
-    expect(urls).toContain('https://buryads.com/ru/songs/aduushanai-duun');
-    expect(urls).toContain('https://buryads.com/ru/songs/selmeg-udeshe');
+    expect(urls).toContain('https://bur.mn/ru');
+    expect(urls).toContain('https://bur.mn/bur/words');
+    expect(urls).toContain('https://bur.mn/en/songs');
+    expect(urls).toContain('https://bur.mn/ru/songs/aduushanai-duun');
+    expect(urls).toContain('https://bur.mn/ru/songs/selmeg-udeshe');
   });
 });

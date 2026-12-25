@@ -12,10 +12,10 @@ describe('site-url', () => {
     }
   });
 
-  it('defaults to https://buryads.com when env is unset', () => {
+  it('defaults to https://bur.mn when env is unset', () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
-    expect(getSiteUrl()).toBe('https://buryads.com');
-    expect(getSiteMetadataBase().origin).toBe('https://buryads.com');
+    expect(getSiteUrl()).toBe('https://bur.mn');
+    expect(getSiteMetadataBase().origin).toBe('https://bur.mn');
   });
 
   it('strips trailing slashes from NEXT_PUBLIC_SITE_URL', () => {
@@ -26,6 +26,6 @@ describe('site-url', () => {
 
   it('falls back to default URL when env value is invalid', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'not-a-valid-url';
-    expect(getSiteMetadataBase().origin).toBe('https://buryads.com');
+    expect(getSiteMetadataBase().origin).toBe('https://bur.mn');
   });
 });

@@ -8,8 +8,7 @@ on:
 env:
   IMAGE_NAME: acrossoffwest/buryads-ui-next
   API_BASE_URL: https://tt.buryads.com
-  # Flip to https://buryads.com at domain cutover
-  SITE_URL: https://next.buryads.com
+  SITE_URL: https://bur.mn
 
 jobs:
   build:
