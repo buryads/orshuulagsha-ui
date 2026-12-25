@@ -99,7 +99,8 @@
       "cta": "Открыть Discord-сервер Buryads"
     },
     "translator": {
-      "openInDictionary": "Открыть в словаре"
+      "openInDictionary": "Открыть в словаре",
+      "lemmaMatch": "Найдено по основе «{lemma}»"
     },
     "categories": {
       "title": "Изучай по разделам",

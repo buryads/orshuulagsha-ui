@@ -99,7 +99,8 @@
       "cta": "Open the Buryads Discord server"
     },
     "translator": {
-      "openInDictionary": "Open in dictionary"
+      "openInDictionary": "Open in dictionary",
+      "lemmaMatch": "Found by base form “{lemma}”"
     },
     "categories": {
       "title": "Explore by topic",

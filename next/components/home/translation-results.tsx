@@ -3,9 +3,11 @@
 
 import { Link } from '@/i18n/navigation';
 import { useEffect, useState, type ReactElement } from 'react';
+import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui/icon';
 import { AskExpert } from '@/components/ask/ask-expert';
 import type {
+  LemmaMatch,
   TranslateBucketItem,
   TranslateResponse,
   TranslationType,
@@ -77,6 +79,54 @@ function wordHref(item: TranslateBucketItem): string {
   // Detail page lookups use slug when available, otherwise fall back to id.
   const key = item.slug ?? String(item.id);
   return `/words/${encodeURIComponent(key)}`;
+}
+
+export interface LemmaMatchPillProps {
+  lemmaMatch: LemmaMatch;
+  slug?: string | null;
+  linked?: boolean;
+}
+
+export function LemmaMatchPill({
+  lemmaMatch,
+  slug,
+  linked = false,
+}: LemmaMatchPillProps): ReactElement {
+  const t = useTranslations('home.translator');
+  const label = t('lemmaMatch', { lemma: lemmaMatch.lemma });
+  const pillStyle = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 6,
+    fontSize: 12,
+    fontWeight: 600,
+    padding: '4px 10px',
+    borderRadius: 999,
+    background: 'var(--primary-50)',
+    color: 'var(--primary-700)',
+    textDecoration: 'none',
+    lineHeight: 1.3,
+  } as const;
+
+  if (linked && slug) {
+    return (
+      <div style={{ marginTop: 10, marginBottom: 8 }}>
+        <Link href={`/words/${encodeURIComponent(slug)}`} style={pillStyle}>
+          <Icon name="book" size={12} />
+          <span>{label}</span>
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ marginTop: linked ? 10 : 8, marginBottom: linked ? 8 : 0 }}>
+      <span style={pillStyle}>
+        <Icon name="book" size={12} />
+        <span>{label}</span>
+      </span>
+    </div>
+  );
 }
 
 interface DictCardProps {
@@ -216,6 +266,7 @@ function DictCard({ item, compact = false }: DictCardProps): ReactElement {
           ))}
         </div>
       )}
+      {item.lemma_match && <LemmaMatchPill lemmaMatch={item.lemma_match} />}
     </Link>
   );
 }
