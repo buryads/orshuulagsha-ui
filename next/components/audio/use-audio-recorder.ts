@@ -16,9 +16,10 @@ export interface RecordedClip {
 
 export interface AudioRecorderOptions {
   keepStream?: boolean;
+  maxBytes?: number;
 }
 
-export function useAudioRecorder({ keepStream = false }: AudioRecorderOptions = {}) {
+export function useAudioRecorder({ keepStream = false, maxBytes }: AudioRecorderOptions = {}) {
   const [phase, setPhase] = useState<RecorderPhase>('idle');
   const [elapsedMs, setElapsedMs] = useState(0);
   const [level, setLevel] = useState(0);
@@ -71,7 +72,8 @@ export function useAudioRecorder({ keepStream = false }: AudioRecorderOptions = 
   const acceptClip = useCallback(
     (blob: Blob, durationMs: number, mime: string, fromFile: boolean) => {
       revokeClip();
-      if (isTooLarge(blob.size)) {
+      const tooLarge = maxBytes !== undefined ? blob.size > maxBytes : isTooLarge(blob.size);
+      if (tooLarge) {
         setClip(null);
         setError('tooLarge');
         updatePhase('idle');
@@ -83,7 +85,7 @@ export function useAudioRecorder({ keepStream = false }: AudioRecorderOptions = 
       setError(null);
       updatePhase('recorded');
     },
-    [revokeClip, updatePhase],
+    [maxBytes, revokeClip, updatePhase],
   );
 
   const start = useCallback(async () => {

@@ -178,6 +178,7 @@ export function StudioFlow({
 }): ReactElement {
   const t = useTranslations('studio.flow');
   const th = useTranslations('studio.honor');
+  const tf = useTranslations('studioFamily');
   const locale = useLocale();
   const reduced = useReducedMotion();
   const [mode, setMode] = useState<FlowMode>(initialMode);
@@ -380,6 +381,14 @@ export function StudioFlow({
           </h1>
           <span style={{ marginLeft: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
             {streak && <StreakChip streak={streak} />}
+            <Link
+              href="/studio/family"
+              className="btn btn-ghost"
+              style={{ textDecoration: 'none', fontSize: 14 }}
+              data-testid="flow-family-link"
+            >
+              {tf('navLink')}
+            </Link>
             <Link
               href="/studio/board"
               className="btn btn-ghost"

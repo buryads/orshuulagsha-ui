@@ -56,6 +56,7 @@ type EditField = 'title' | 'title_bur';
 export function StudioBoard({ isAdmin }: { isAdmin: boolean }): ReactElement {
   const t = useTranslations('studio');
   const te = useTranslations('studioEvents');
+  const tf = useTranslations('studioFamily');
   const router = useRouter();
   const [level, setLevel] = useState<Level>('A1');
   const [overview, setOverview] = useState<StudioOverview | null>(null);
@@ -266,10 +267,18 @@ export function StudioBoard({ isAdmin }: { isAdmin: boolean }): ReactElement {
         <h1 style={{ margin: 0, fontSize: 'clamp(22px, 4vw, 30px)', fontWeight: 800, fontFamily: 'var(--font-display)' }}>
           {t('board.title')}
         </h1>
+        <Link
+          href="/studio/family"
+          className="btn btn-secondary"
+          style={{ padding: '6px 12px', fontSize: 13, textDecoration: 'none', marginLeft: 'auto' }}
+          data-testid="studio-family-link"
+        >
+          {tf('navLink')}
+        </Link>
         <button
           type="button"
           className="btn btn-secondary"
-          style={{ padding: '6px 12px', fontSize: 13, marginLeft: 'auto' }}
+          style={{ padding: '6px 12px', fontSize: 13 }}
           onClick={() => void openNext()}
           data-testid="next-unfilled"
         >

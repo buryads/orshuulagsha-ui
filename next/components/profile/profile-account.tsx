@@ -95,6 +95,29 @@ export function ProfileAccount() {
         <Field label={t('email')} value={me?.email ?? (failed ? '—' : undefined)} />
       </section>
 
+      <section
+        className="card"
+        style={{
+          padding: 20,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
+          background: 'linear-gradient(135deg, rgba(241, 183, 66, 0.14), rgba(255, 248, 232, 0.6))',
+          border: '1.5px solid rgba(241, 183, 66, 0.45)',
+        }}
+      >
+        <ActionRow title={t('familyTitle')} hint={t('familyHint')}>
+          <Link
+            href="/family"
+            className="btn btn-primary"
+            style={{ textDecoration: 'none', minHeight: 46 }}
+          >
+            <Icon name="mic" size={16} />
+            {t('familyCta')}
+          </Link>
+        </ActionRow>
+      </section>
+
       <EmailNotifications syncKey={emailSync} onProductNewsChange={() => setMarathonSync((k) => k + 1)} />
 
       <MarathonSettings syncKey={marathonSync} onEmailPreferenceChange={() => setEmailSync((k) => k + 1)} />

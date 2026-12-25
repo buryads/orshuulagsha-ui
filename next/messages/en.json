@@ -457,7 +457,10 @@
       "saving": "Saving…",
       "saved": "Marathon settings saved",
       "saveFailed": "Could not save marathon settings. Please try again"
-    }
+    },
+    "familyTitle": "Family Voice — Ask Grandma",
+    "familyHint": "Record your elders speaking Buryat to preserve family words, riddles, and dialect in a private archive",
+    "familyCta": "Open"
   },
   "mcp": {
     "title": "MCP access",
@@ -2011,5 +2014,114 @@
         "valid_variant": "Valid variant!"
       }
     }
+  },
+  "familyVoice": {
+    "navLabel": "Family Voice",
+    "badge": "Ask Grandma",
+    "privateBadge": "Private family archive",
+    "title": "Family Voice — Ask Grandma",
+    "subtitle": "Talk with your elders in Buryat and preserve their voices, sayings, riddles, and local dialect while they are with you.",
+    "weeklyLabel": "Question of the week",
+    "pickPromptTitle": "Choose a question or record your own phrase",
+    "customPromptButton": "Own phrase",
+    "customPromptHint": "Any family question or memory",
+    "customPromptLabel": "What is this recording about?",
+    "customPromptPlaceholder": "For example: grandma’s tongue twister or a childhood word",
+    "loading": "Loading…",
+    "guest": {
+      "title": "Sign in to save your recording",
+      "description": "Sign in to keep family recordings in your personal private archive. Only you and our language experts can hear them.",
+      "cta": "Sign in and record"
+    },
+    "speakers": {
+      "grandma": "Grandma",
+      "grandpa": "Grandpa",
+      "mom": "Mom",
+      "dad": "Dad",
+      "aunt": "Aunt",
+      "uncle": "Uncle"
+    },
+    "step1": {
+      "title": "Who is speaking?",
+      "noRealNames": "Use a family role only (e.g. “Grandma”) — no real names or surnames.",
+      "customPlaceholder": "Or enter a role (no real names)",
+      "districtLabel": "District or region (optional)",
+      "districtOptional": "District / region (optional)"
+    },
+    "step2": {
+      "title": "Speaker consent",
+      "requiredConsent": "My relative verbally agreed to be recorded. This recording is private: only you and language experts can listen.",
+      "optionalPublic": "Allow adding to the open archive after expert review (optional, can be revoked anytime)."
+    },
+    "step3": {
+      "title": "Record voice",
+      "recordButton": "Record voice",
+      "stopButton": "Stop recording",
+      "rerecordButton": "Record again",
+      "uploadFile": "Upload audio file",
+      "playPreview": "Listen",
+      "pausePreview": "Pause",
+      "saveButton": "Save to family archive",
+      "saving": "Saving…"
+    },
+    "savedBanner": "Thank you! Saved in your private archive. Language experts will listen and share a note about the dialect.",
+    "status": {
+      "pending": "Waiting for expert",
+      "reviewed": "Reviewed by expert",
+      "archived": "Archived"
+    },
+    "archive": {
+      "title": "Family archive",
+      "empty": "Your saved family voices will appear here. All recordings stay private — only you and language experts can access them.",
+      "play": "Listen",
+      "pause": "Pause",
+      "loadingAudio": "Loading audio…",
+      "audioError": "Could not play audio",
+      "expertReplyTitle": "Note from language expert",
+      "dialectLabel": "Dialect",
+      "publicConsentToggle": "Allow open archive after expert review",
+      "delete": "Delete permanently",
+      "confirmDelete": "Delete this recording permanently? The audio file will be erased and cannot be recovered."
+    },
+    "errors": {
+      "speakerRequired": "Please indicate who is speaking (e.g. “Grandma” — no real names).",
+      "consentRequired": "Please confirm your relative verbally agreed to the recording.",
+      "micDenied": "Microphone access was denied. Allow microphone access or upload an audio file.",
+      "unsupported": "Your browser does not support microphone recording. You can upload an audio file instead.",
+      "tooLarge": "File exceeds 5 MB. Please record a shorter clip.",
+      "recordFailed": "Could not finish recording. Please try again.",
+      "uploadFailed": "Could not save the recording. Please check your connection and try again."
+    }
+  },
+  "studioFamily": {
+    "navLink": "Family Voice",
+    "title": "Family Voice — Expert Queue",
+    "subtitle": "Private family recordings. Listen, tag the dialect, add transcription, and write a warm note back to the family.",
+    "backToStudio": "Back to Studio",
+    "toFlow": "To Flow",
+    "tabs": {
+      "pending": "Pending",
+      "reviewed": "Reviewed",
+      "archived": "Archived",
+      "all": "All"
+    },
+    "loading": "Loading queue…",
+    "empty": "No recordings in this tab yet.",
+    "consentPublicAllowed": "Open archive allowed after review",
+    "consentPrivateOnly": "Private archive only",
+    "fields": {
+      "dialect": "Dialect / sub-dialect",
+      "dialectPlaceholder": "e.g. Khori dialect",
+      "transcriptBur": "Buryat transcription",
+      "transcriptBurPlaceholder": "Write the phrase in Buryat…",
+      "transcriptRu": "Russian translation",
+      "transcriptRuPlaceholder": "Translation or explanation…",
+      "expertNote": "Warm note to the family",
+      "expertNotePlaceholder": "e.g. Wonderful pronunciation! That phrasing is classic for your district."
+    },
+    "markReviewed": "Save & mark reviewed",
+    "archiveAction": "Archive",
+    "saving": "Saving…",
+    "savedNotice": "Expert review saved and now visible in the family’s private archive."
   }
 }
