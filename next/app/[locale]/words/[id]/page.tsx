@@ -133,12 +133,20 @@ export default async function WordPage({
           </p>
         )}
         {audioUrl && (
-          <audio
-            controls
-            preload="none"
-            src={audioUrl}
-            style={{ marginTop: 18, width: 'min(360px, 100%)' }}
-          />
+          <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+            <audio
+              controls
+              preload="none"
+              src={audioUrl}
+              style={{ width: 'min(360px, 100%)' }}
+            />
+            <Link
+              href="/voices"
+              style={{ fontSize: 13, color: 'var(--text-muted)', textDecoration: 'underline' }}
+            >
+              {t('allVoices')}
+            </Link>
+          </div>
         )}
       </article>
 

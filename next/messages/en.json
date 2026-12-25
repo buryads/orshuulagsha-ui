@@ -263,7 +263,8 @@
   "wordPage": {
     "similar": "Similar words",
     "metaTitle": "The word \"{word}\" — translation",
-    "metaDescription": "Translation of the Buryad word \"{word}\", meanings and similar words."
+    "metaDescription": "Translation of the Buryad word \"{word}\", meanings and similar words.",
+    "allVoices": "All voices"
   },
   "wordsPage": {
     "title": "Words",
@@ -631,7 +632,10 @@
       "errAbout": "No more than 1000 characters",
       "errServer": "Could not send the request. Please try later",
       "errThrottle": "Too many attempts. Please try later"
-    }
+    },
+    "voiceMapTitle": "Voice Map of Buryatia",
+    "voiceMapBody": "Listen to how Buryat sounds across districts and add your district voice in 10 seconds.",
+    "voiceMapCta": "Open Voice Map"
   },
   "privacy": {
     "metaTitle": "Policy and license",
@@ -2009,6 +2013,83 @@
         "stem_typo": "Typo",
         "unknown_form": "Unknown form",
         "valid_variant": "Valid variant!"
+      }
+    }
+  },
+  "voices": {
+    "metaTitle": "Voice Map of Buryatia",
+    "metaDescription": "Interactive dialect voice map of Buryatia, Ust-Orda, and Aga. Listen to native recordings and add your district voice.",
+    "navLink": "Voice Map",
+    "title": "Voice Map of Buryatia",
+    "subtitle": "Hear where each Buryat voice comes from. There is no \"right\" or \"wrong\" dialect — every district and every speaker belongs here.",
+    "addVoiceCta": "Add your voice (10s)",
+    "loading": "Loading voice map…",
+    "statsTitle": "Living map",
+    "statsRecordings": "recordings",
+    "statsSpeakers": "credited speakers",
+    "statsDistricts": "active districts",
+    "neutralToneNote": "The map only shows where a voice comes from — never dialect judgments.",
+    "speakerOfWeekTitle": "Speaker of the Week",
+    "speakerOfWeekDistrict": "{district} · {points} pts this week",
+    "speakerOfWeekPoints": "{points} pts this week",
+    "speakerOfWeekEmpty": "Speaker of the Week updates every Monday among consented contributors.",
+    "dialectFilterLabel": "Filter by dialect group",
+    "allDialects": "All",
+    "baikal": "Baikal",
+    "outsideShort": "Outside",
+    "otherDistrictsNote": "For privacy, districts with fewer than {threshold} speakers hide exact counts ({districts} districts, {speakers} speakers total).",
+    "recordingsLabel": "recordings",
+    "speakersLabel": "speakers",
+    "privacyThresholdHint": "Speaker count appears once {threshold}+ speakers join",
+    "addDistrictVoice": "Add your district voice (10s)",
+    "shareDistrict": "Share my district",
+    "shareCopied": "Link copied",
+    "shareTitle": "Voices of {district} — Voice Map of Buryatia",
+    "loadingDistrict": "Loading district clips…",
+    "clipsTitle": "District recordings",
+    "voiceAttribution": "Voice: {label}",
+    "anonymousVoice": "Uncredited voice",
+    "emptyDistrict": "Few recordings in this district yet — become its first voice!",
+    "beFirstVoice": "Record the first voice",
+    "selectPrompt": "Select a district on the map to listen.",
+    "compareTitle": "One word, many districts",
+    "compareSubtitle": "Hear how everyday Buryat words sound across different regions.",
+    "wordDistrictsCount": "{count} dist.",
+    "modal": {
+      "title": "Add your district voice (10s)",
+      "subtitle": "Record a short word or greeting — it goes to Studio review and will soon appear on the map.",
+      "close": "Close",
+      "signInPrompt": "Sign in to record a voice sample for your district.",
+      "signInButton": "Sign in",
+      "successTitle": "Thank you! Recording submitted",
+      "successBody": "Your sample is queued for Studio review and will appear on your district map soon.",
+      "recordAnother": "Record another word",
+      "districtLabel": "Your district",
+      "wordLabel": "Word or phrase",
+      "wordPlaceholder": "e.g. Сайн байна",
+      "recordLabel": "Microphone recording",
+      "maxDuration": "Up to 10 seconds",
+      "recordingCountdown": "Recording · {seconds}s left",
+      "startRecord": "Start recording",
+      "stopRecord": "Stop",
+      "rerecord": "Re-record",
+      "uploadFile": "or upload an audio file",
+      "attributionMode": "Attribution",
+      "modePseudonym": "Pseudonym",
+      "modeName": "Name",
+      "modeNone": "Do not credit",
+      "displayNameLabel": "Name or pseudonym",
+      "displayNamePlaceholder": "Optional",
+      "consentText": "I consent to publishing my recording on the Voice Map of Buryatia (attribution can be revoked at any time).",
+      "submit": "Submit recording",
+      "submitting": "Submitting…",
+      "submitError": "Could not upload recording. Please check the file and try again.",
+      "errors": {
+        "micDenied": "Microphone access denied. Allow mic access or upload an audio file.",
+        "unsupported": "Your browser does not support microphone recording. You can upload an audio file.",
+        "tooLarge": "File is too large (max 2 MB).",
+        "recordFailed": "Could not record audio. Please try again.",
+        "uploadFailed": "Audio upload failed."
       }
     }
   }

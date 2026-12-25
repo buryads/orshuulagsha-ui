@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PostActions } from '@/components/pomoch/post-actions';
 import { VolunteerForm } from '@/components/pomoch/volunteer-form';
+import { Link } from '@/i18n/navigation';
 import { buildPageAlternates, getSiteMetadataBase } from '@/lib/site-url';
 
 const POSTER = '/images/znatoki-poster.jpg';
@@ -109,6 +110,24 @@ export default async function PomochPage({ params }: { params: { locale: string 
           ))}
         </ul>
         <p style={{ margin: '12px 0 0', color: 'var(--text-muted)' }}>{t('helpNote')}</p>
+      </section>
+
+      <section
+        className="card"
+        style={{
+          padding: 20,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 10,
+        }}
+      >
+        <h2 style={{ ...sectionTitle, margin: 0 }}>{t('voiceMapTitle')}</h2>
+        <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t('voiceMapBody')}</p>
+        <div>
+          <Link href="/voices" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+            {t('voiceMapCta')}
+          </Link>
+        </div>
       </section>
 
       <VolunteerForm />
