@@ -131,6 +131,13 @@ export interface TranslateBucketSubword {
   slug: string | null;
 }
 
+export interface LemmaMatch {
+  surface: string;
+  lemma: string;
+  tags: string[];
+  pos: string | null;
+}
+
 export interface TranslateBucketItem {
   id: number;
   slug: string | null;
@@ -142,6 +149,8 @@ export interface TranslateBucketItem {
   // backend serialises the linked Buryat words with their slugs so the UI can
   // open the dictionary page for the chosen translation directly.
   bur_words?: TranslateBucketSubword[];
+  // Present on bur2ru dictionary hits resolved via morphological lemma fallback.
+  lemma_match?: LemmaMatch;
 }
 
 export interface TranslateResponse {
