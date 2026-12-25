@@ -1,5 +1,7 @@
 // TODO i18n: port hardcoded strings to t(...) using next-intl
 import type { ReactElement } from 'react';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { Icon } from '@/components/ui/icon';
 
 export interface ExploreHeadProps {
@@ -12,6 +14,7 @@ function formatCount(n: number): string {
 }
 
 export function ExploreHead({ totalCount }: ExploreHeadProps): ReactElement {
+  const t = useTranslations('wordBuilder');
   const display = totalCount > 0 ? formatCount(totalCount) : '124 318';
   return (
     <div
@@ -32,7 +35,10 @@ export function ExploreHead({ totalCount }: ExploreHeadProps): ReactElement {
           Исследуй <b>{display}</b> слов · поиск по корпусу
         </p>
       </div>
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <Link href="/learn/builder" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
+          <Icon name="sliders-horizontal" size={14} /> {t('title')}
+        </Link>
         <button type="button" className="btn btn-secondary">
           <Icon name="filter" size={14} /> Фильтры
         </button>
