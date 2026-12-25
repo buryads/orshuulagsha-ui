@@ -27,9 +27,12 @@ export function PrivateAudioPlayer({
   const [error, setError] = useState(false);
   const blobUrlRef = useRef<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const mountedRef = useRef(true);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       audioRef.current?.pause();
       audioRef.current = null;
       if (blobUrlRef.current) {
@@ -51,9 +54,10 @@ export function PrivateAudioPlayer({
     if (audioRef.current && !playing) {
       try {
         await audioRef.current.play();
-        setPlaying(true);
+        if (mountedRef.current) setPlaying(true);
       } catch {
-        setError(true);
+        audioRef.current = null;
+        if (mountedRef.current) setError(true);
       }
       return;
     }
@@ -61,21 +65,41 @@ export function PrivateAudioPlayer({
     setLoading(true);
     setError(false);
     try {
-      const objectUrl = blobUrlRef.current ?? (await fetchFamilyAudioBlobUrl(audioPath));
+      let objectUrl = blobUrlRef.current;
+      let freshlyCreated = false;
+      if (!objectUrl) {
+        objectUrl = await fetchFamilyAudioBlobUrl(audioPath);
+        freshlyCreated = true;
+      }
+      if (!mountedRef.current) {
+        if (freshlyCreated) URL.revokeObjectURL(objectUrl);
+        return;
+      }
       blobUrlRef.current = objectUrl;
       const audio = new Audio(objectUrl);
-      audio.onended = () => setPlaying(false);
+      audio.onended = () => {
+        if (mountedRef.current) setPlaying(false);
+      };
       audio.onerror = () => {
-        setPlaying(false);
-        setError(true);
+        audioRef.current = null;
+        if (mountedRef.current) {
+          setPlaying(false);
+          setError(true);
+        }
       };
       audioRef.current = audio;
       await audio.play();
+      if (!mountedRef.current) {
+        audio.pause();
+        audioRef.current = null;
+        return;
+      }
       setPlaying(true);
     } catch {
-      setError(true);
+      audioRef.current = null;
+      if (mountedRef.current) setError(true);
     } finally {
-      setLoading(false);
+      if (mountedRef.current) setLoading(false);
     }
   }, [audioPath, loading, playing]);
 

@@ -174,6 +174,7 @@ export function FamilyVoicePage(): ReactElement {
       });
       setRecordings((prev) => [saved, ...prev]);
       rec.discard();
+      setSpeakerConsent(false);
       setPublicConsent(false);
       setSaveSuccess(true);
     } catch {
@@ -197,25 +198,31 @@ export function FamilyVoicePage(): ReactElement {
   const handleTogglePublic = useCallback(
     async (item: FamilyRecording) => {
       setBusyUuid(item.uuid);
+      setFormError(null);
       try {
         const updated = await updateFamilyRecording(item.uuid, {
           public_consent: !item.public_consent,
         });
         setRecordings((prev) => prev.map((r) => (r.uuid === item.uuid ? updated : r)));
+      } catch {
+        setFormError(t('errors.uploadFailed'));
       } finally {
         setBusyUuid(null);
       }
     },
-    [],
+    [t],
   );
 
   const handleDelete = useCallback(
     async (item: FamilyRecording) => {
       if (!window.confirm(t('archive.confirmDelete'))) return;
       setBusyUuid(item.uuid);
+      setFormError(null);
       try {
         await deleteFamilyRecording(item.uuid);
         setRecordings((prev) => prev.filter((r) => r.uuid !== item.uuid));
+      } catch {
+        setFormError(t('errors.uploadFailed'));
       } finally {
         setBusyUuid(null);
       }
