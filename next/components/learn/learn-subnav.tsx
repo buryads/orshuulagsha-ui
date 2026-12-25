@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
+import { LEARN_ENABLED } from '@/lib/learn-enabled';
 
 interface SubnavItem {
   id: 'path' | 'leaderboard';
@@ -20,9 +21,12 @@ function isActiveItem(pathname: string, item: SubnavItem): boolean {
   return item.matchPaths.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
-export function LearnSubnav(): ReactElement {
+export function LearnSubnav(): ReactElement | null {
   const t = useTranslations('learn.subnav');
   const pathname = usePathname() ?? '';
+  if (!LEARN_ENABLED && (pathname === '/learn/builder' || pathname.startsWith('/learn/builder/'))) {
+    return null;
+  }
 
   return (
     <>

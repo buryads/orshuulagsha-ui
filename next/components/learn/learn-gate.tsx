@@ -12,12 +12,13 @@ export function LearnGate({ children }: { children: ReactNode }): ReactElement |
   const t = useTranslations('common');
   const router = useRouter();
   const pathname = usePathname();
+  const isPublicLearnTool = pathname === '/learn/builder' || pathname.startsWith('/learn/builder/');
   const { signedIn, isTeacher, ready, error } = useCurrentUser();
-  const redirectToSignin = !LEARN_ENABLED && ready && !signedIn;
+  const redirectToSignin = !LEARN_ENABLED && !isPublicLearnTool && ready && !signedIn;
   useEffect(() => {
     if (redirectToSignin) router.replace(`/signin?next=${encodeURIComponent(pathname)}`);
   }, [redirectToSignin, router, pathname]);
-  if (LEARN_ENABLED) return <>{children}</>;
+  if (LEARN_ENABLED || isPublicLearnTool) return <>{children}</>;
   if (!ready || redirectToSignin) return null;
   if (error) {
     return (

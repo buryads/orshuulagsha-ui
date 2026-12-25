@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import axios from 'axios';
 import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { explainText } from '@/lib/api/explain';
 import type { ExplainFrom, ExplainResponse } from '@/lib/api/types';
 import { BurKeyboard } from '@/components/home/bur-keyboard';
@@ -65,6 +66,28 @@ export function ExplainView() {
         </h1>
         <p style={{ color: 'var(--text-muted)', marginTop: 6, fontSize: 15 }}>{t('subtitle')}</p>
       </div>
+
+      <Link
+        href="/learn/builder"
+        className="card"
+        style={{
+          padding: '12px 16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 12,
+          textDecoration: 'none',
+          color: 'inherit',
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <span style={{ fontSize: 14, fontWeight: 700 }}>{t('builderCardTitle')}</span>
+          <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>{t('builderCardDesc')}</span>
+        </div>
+        <span className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: 13, flexShrink: 0 }}>
+          {t('builderCardCta')} <Icon name="arrow-right" size={14} />
+        </span>
+      </Link>
 
       <form onSubmit={submit} className="card" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div role="group" aria-label={t('from')} style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
