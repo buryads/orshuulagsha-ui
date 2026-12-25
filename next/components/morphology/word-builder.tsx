@@ -71,7 +71,7 @@ const DRILL_ITEMS: readonly DrillItem[] = [
   { id: 'ger-gen', lemma: 'гэр', pos: 'noun', case: 'gen', expected: 'гэрэй' },
   { id: 'ger-abl', lemma: 'гэр', pos: 'noun', case: 'abl', expected: 'гэрһээ' },
   { id: 'nohoy-dat', lemma: 'нохой', pos: 'noun', case: 'dat', expected: 'нохойдо' },
-  { id: 'morin-ins', lemma: 'морин', pos: 'noun', case: 'ins', expected: 'моряар' },
+  { id: 'morin-ins', lemma: 'морин', pos: 'noun', case: 'ins', expected: 'морёор' },
   { id: 'yabaha-prs-1sg', lemma: 'ябаха', pos: 'verb', form: 'prs', person: '1sg', expected: 'ябанаб' },
   { id: 'helehe-prs-2sg', lemma: 'хэлэхэ', pos: 'verb', form: 'prs', person: '2sg', expected: 'хэлэнэш' },
   { id: 'azhallaha-prs-3sg', lemma: 'ажаллаха', pos: 'verb', form: 'prs', person: '3sg', expected: 'ажаллана' },
@@ -98,6 +98,7 @@ export function WordBuilder(): ReactElement {
   const [copied, setCopied] = useState(false);
 
   const lemmaInputRef = useRef<HTMLInputElement | null>(null);
+  const buildSeqRef = useRef(0);
   const lemmaKb = useBurKeyboard(lemmaInputRef, lemma, setLemma, { maxLength: 64 });
 
   // Drill state
@@ -124,6 +125,7 @@ export function WordBuilder(): ReactElement {
   const runBuild = useCallback(async () => {
     const clean = lemma.trim();
     if (!clean) return;
+    const seq = ++buildSeqRef.current;
     setBuildLoading(true);
     setBuildError(null);
     try {
@@ -143,8 +145,10 @@ export function WordBuilder(): ReactElement {
               person: effectivePerson,
             },
       );
+      if (seq !== buildSeqRef.current) return;
       setBuildResult(res);
     } catch (err) {
+      if (seq !== buildSeqRef.current) return;
       setBuildResult(null);
       if (axios.isAxiosError(err)) {
         const status = err.response?.status;
@@ -162,7 +166,9 @@ export function WordBuilder(): ReactElement {
         setBuildError(t('error'));
       }
     } finally {
-      setBuildLoading(false);
+      if (seq === buildSeqRef.current) {
+        setBuildLoading(false);
+      }
     }
   }, [lemma, pos, nounCase, activePossessive, verbForm, effectivePerson, t]);
 
@@ -206,7 +212,7 @@ export function WordBuilder(): ReactElement {
     try {
       const res = await whyWrong(currentDrill.expected, answer, locale);
       setDrillResult(res);
-      if (res.kind === 'exact_match') {
+      if (res.correct || res.kind === 'exact_match' || res.kind === 'valid_variant') {
         setDrillSolved((s) => s + 1);
       }
     } catch (err) {
@@ -239,6 +245,7 @@ export function WordBuilder(): ReactElement {
   const kindLabel = (kind: WhyWrongKind): string => {
     const map: Record<WhyWrongKind, string> = {
       exact_match: t('drill.kinds.exact_match'),
+      valid_variant: t('drill.kinds.valid_variant'),
       diacritic_typo: t('drill.kinds.diacritic_typo'),
       case_mismatch: t('drill.kinds.case_mismatch'),
       verb_form_mismatch: t('drill.kinds.verb_form_mismatch'),
@@ -635,11 +642,20 @@ export function WordBuilder(): ReactElement {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 12,
-                borderColor: drillResult.kind === 'exact_match' ? 'var(--primary)' : 'var(--tertiary)',
+                borderColor:
+                  drillResult.correct || drillResult.kind === 'exact_match' || drillResult.kind === 'valid_variant'
+                    ? 'var(--primary)'
+                    : 'var(--tertiary)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span className={drillResult.kind === 'exact_match' ? 'chip chip-primary' : 'chip'}>
+                <span
+                  className={
+                    drillResult.correct || drillResult.kind === 'exact_match' || drillResult.kind === 'valid_variant'
+                      ? 'chip chip-primary'
+                      : 'chip'
+                  }
+                >
                   {kindLabel(drillResult.kind)}
                 </span>
               </div>

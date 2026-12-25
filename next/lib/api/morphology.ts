@@ -54,6 +54,7 @@ export interface MorphWordAnalysis {
 
 export type WhyWrongKind =
   | 'exact_match'
+  | 'valid_variant'
   | 'diacritic_typo'
   | 'case_mismatch'
   | 'verb_form_mismatch'
@@ -67,6 +68,7 @@ export type WhyWrongKind =
 
 export interface WhyWrongResponse {
   kind: WhyWrongKind;
+  correct?: boolean;
   expected: string;
   actual: string;
   expected_analysis: MorphWordAnalysis;
