@@ -16,7 +16,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter, Link } from '@/i18n/navigation';
 import { Icon } from '@/components/ui/icon';
 import { Translator, type FromLang, type ToLang } from './translator';
-import { TranslationResults } from './translation-results';
+import { LemmaMatchPill, TranslationResults } from './translation-results';
 import {
   AiTranslateResult,
   AiInlineMeta,
@@ -31,7 +31,7 @@ import type {
   TranslateResponse,
   TranslationType,
 } from '@/lib/api/types';
-import { isNoTranslation, splitEnumerated, splitRemark } from './translation-text';
+import { hasUsefulTranslation, isNoTranslation, splitEnumerated, splitRemark } from './translation-text';
 
 const AI_ENABLED_STORAGE_KEY = 'ai-translate-enabled';
 const GUEST_HINT_DISMISSED_KEY = 'ai-guest-hint-dismissed';
@@ -227,6 +227,13 @@ export function TranslatorPanel(): ReactElement {
     () => (to === 'bur' ? pickTargetBurSlug(response, src, tgt) : undefined),
     [response, src, tgt, to],
   );
+
+  const primaryLemmaItem = useMemo(() => {
+    if (direction !== 'bur2ru' || !response) return undefined;
+    return (response.result ?? []).find(
+      (item) => Boolean(item.lemma_match) && hasUsefulTranslation(item),
+    );
+  }, [direction, response]);
 
   const runTranslate = useCallback(
     async (value: string, type: TranslationType) => {
@@ -563,9 +570,15 @@ export function TranslatorPanel(): ReactElement {
               : undefined
           }
           targetMeta={
-            aiEnabled && signedIn && !aiLoading && !aiErrorKey && aiResult
-              ? <AiInlineMeta data={aiResult} />
-              : undefined
+            aiEnabled && signedIn && !aiLoading && !aiErrorKey && aiResult ? (
+              <AiInlineMeta data={aiResult} />
+            ) : !(aiEnabled && signedIn) && primaryLemmaItem?.lemma_match ? (
+              <LemmaMatchPill
+                lemmaMatch={primaryLemmaItem.lemma_match}
+                slug={primaryLemmaItem.slug}
+                linked
+              />
+            ) : undefined
           }
         />
       </div>

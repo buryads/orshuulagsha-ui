@@ -99,7 +99,8 @@
       "cta": "Buryads Discord-серверые нээхэ"
     },
     "translator": {
-      "openInDictionary": "Толидо нээхэ"
+      "openInDictionary": "Толидо нээхэ",
+      "lemmaMatch": "«{lemma}» үндэһөөр олобо"
     },
     "categories": {
       "title": "Хубинуудаар hура",
