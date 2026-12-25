@@ -2011,5 +2011,104 @@
         "valid_variant": "Valid variant!"
       }
     }
+  },
+  "wordBuilder": {
+    "title": "Word Builder",
+    "subtitle": "Inflect Buryat nouns across cases, conjugate verbs, and test yourself using the GiellaLT morphological analyser.",
+    "tabs": {
+      "label": "Builder mode",
+      "builder": "Builder",
+      "drill": "Test yourself"
+    },
+    "pos": {
+      "noun": "Noun",
+      "verb": "Verb"
+    },
+    "starterLabel": "Starter words",
+    "starter": {
+      "ger": "house",
+      "nohoy": "dog",
+      "morin": "horse",
+      "uhan": "water",
+      "tala": "steppe",
+      "azhallaha": "to work",
+      "yabaha": "to go",
+      "helehe": "to speak",
+      "unshaha": "to read"
+    },
+    "lemmaLabel": "Custom lemma (dictionary form)",
+    "lemmaPlaceholderNoun": "e.g. гэр, нохой, морин",
+    "lemmaPlaceholderVerb": "e.g. ажаллаха, ябаха",
+    "casesLabel": "Case",
+    "cases": {
+      "nom": "Nominative",
+      "gen": "Genitive",
+      "dat": "Dative",
+      "acc": "Accusative",
+      "abl": "Ablative",
+      "ins": "Instrumental",
+      "com": "Comitative"
+    },
+    "possessive3": "3rd person possessive (-нь / -иинь)",
+    "formsLabel": "Verb form",
+    "forms": {
+      "prs": "Present",
+      "prt": "Past",
+      "imp": "Imperative",
+      "fut_ptcp": "Future ptcp.",
+      "impf_ptcp": "Imperf. ptcp.",
+      "prf_ptcp": "Perf. ptcp.",
+      "conv_impf": "Imperf. conv.",
+      "conv_mod": "Modal conv.",
+      "conv_cond": "Cond. conv."
+    },
+    "personsLabel": "Person & number",
+    "persons": {
+      "1sg": "1st sg (би)",
+      "2sg": "2nd sg (ши)",
+      "3sg": "3rd sg (тэрэ)",
+      "1pl": "1st pl (бидэ)",
+      "2pl": "2nd pl (та)",
+      "3pl": "3rd pl (тэдэ)"
+    },
+    "resultLabel": "Built form",
+    "confirmed": "Corpus-confirmed",
+    "unconfirmed": "Not confirmed in corpus",
+    "loading": "Building form...",
+    "noForm": "The generator could not build this form for the given lemma.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "variants": "Variants",
+    "sourceNote": "Source: GiellaLT lang-bxr (UiT), GPL-3.0 · beta, forms may be approximate",
+    "unavailable": "Morphological analyser is temporarily unavailable.",
+    "rateLimit": "Too many requests. Please wait a minute.",
+    "error": "Request failed. Please try again.",
+    "drill": {
+      "progress": "Task {current} of {total}",
+      "score": "Correct: {count}",
+      "taskLabel": "Build the form yourself",
+      "promptNoun": "Put \"{lemma}\" in the {caseName} case",
+      "promptVerb": "Conjugate \"{lemma}\": {formName}, {personName}",
+      "placeholder": "Type the Buryat form...",
+      "check": "Check",
+      "checking": "Checking...",
+      "next": "Next",
+      "yourAnswer": "Your answer",
+      "expectedAnswer": "Expected form",
+      "notRecognized": "Form not recognized by the analyser",
+      "kinds": {
+        "exact_match": "Correct!",
+        "diacritic_typo": "Buryat letters (ү/ө/һ)",
+        "case_mismatch": "Wrong case",
+        "verb_form_mismatch": "Wrong verb form",
+        "person_mismatch": "Wrong person",
+        "grammar_mismatch": "Grammar mismatch",
+        "wrong_stem": "Different stem",
+        "suffix_typo": "Suffix typo",
+        "stem_typo": "Typo",
+        "unknown_form": "Unknown form",
+        "valid_variant": "Valid variant!"
+      }
+    }
   }
 }
