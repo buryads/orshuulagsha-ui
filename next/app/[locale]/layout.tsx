@@ -5,6 +5,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { ThemeProvider } from '@/components/theme-provider';
 import { YandexMetrika } from '@/components/analytics/yandex-metrika';
 import { UmamiTracker } from '@/components/analytics/umami-tracker';
+import { AnalyticsRuntimeBootstrap } from '@/components/analytics/analytics-client';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { routing } from '@/i18n/routing';
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
       >
         <YandexMetrika />
         <UmamiTracker />
+        <AnalyticsRuntimeBootstrap />
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <Header />
