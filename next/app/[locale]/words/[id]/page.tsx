@@ -6,10 +6,16 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Breadcrumbs } from '@/components/word/breadcrumbs';
 import { getOneBurWord, normalizeWordIdentifier } from '@/lib/api/words';
-import { buildPageAlternates } from '@/lib/site-url';
+import { buildPageAlternates, getSiteUrl } from '@/lib/site-url';
 import { translateWord } from '@/lib/api/translate';
 import type { TranslateBucketItem, Word } from '@/lib/api/types';
 import { isNoTranslation, splitRemark } from '@/components/home/translation-text';
+import {
+  buildWordJsonLd,
+  buildWordMetaDescription,
+  extractWordMeanings,
+  serializeJsonLd,
+} from '@/lib/seo/word-seo';
 
 interface WordPageProps {
   params: { locale: string; id: string };
@@ -44,7 +50,14 @@ export async function generateMetadata({
   const headWord = word?.name?.trim() || normalizeWordIdentifier(params.id);
   const canonicalSlug = encodeURIComponent(word?.slug ?? normalizeWordIdentifier(params.id));
   const title = t('metaTitle', { word: headWord });
-  const description = t('metaDescription', { word: headWord });
+  const fallbackDescription = t('metaDescription', { word: headWord });
+  const topMeanings = extractWordMeanings(word, 3);
+  const description = buildWordMetaDescription(
+    headWord,
+    topMeanings,
+    fallbackDescription,
+    params.locale,
+  );
 
   return {
     title,
@@ -54,6 +67,11 @@ export async function generateMetadata({
       title,
       description,
       url: `/${params.locale}/words/${canonicalSlug}`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
     },
   };
 }
@@ -70,11 +88,19 @@ export default async function WordPage({
   }
 
   const headWord = data?.name?.trim() || normalizeWordIdentifier(params.id);
+  const canonicalSlug = encodeURIComponent(data?.slug ?? normalizeWordIdentifier(params.id));
   const translations = (data?.translations ?? [])
     .map((tr) => tr.name)
     .filter((n) => !isNoTranslation(n));
   const ruWords = data?.ru_words?.map((r) => r.name) ?? [];
   const meanings = [...ruWords, ...translations];
+  const seoMeanings = extractWordMeanings(data, 5);
+  const jsonLd = buildWordJsonLd(
+    headWord,
+    seoMeanings,
+    getSiteUrl(),
+    `/${params.locale}/words/${canonicalSlug}`,
+  );
   const images = data?.images ?? [];
   const audioUrl = data?.speechs?.[0]?.url;
 
@@ -103,6 +129,10 @@ export default async function WordPage({
 
   return (
     <div className="container fade-up" style={{ paddingTop: 32, paddingBottom: 32 }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <Breadcrumbs word={headWord} />
 
       <article style={{ textAlign: 'center', padding: '24px 0 32px' }}>
