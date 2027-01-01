@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Icon } from '@/components/ui/icon';
 import { useCurrentUser } from '@/lib/use-current-user';
@@ -43,6 +43,7 @@ function tileColors(state?: TileState): { bg: string; border: string; color: str
 
 export function WordleGame() {
   const t = useTranslations('games');
+  const locale = useLocale();
   const { signedIn } = useCurrentUser();
 
   const [mode, setMode] = useState<'daily' | 'practice'>('daily');
@@ -224,7 +225,7 @@ export function WordleGame() {
 
   const handleShare = async () => {
     if (!puzzle || rows.length === 0) return;
-    const text = buildShareText(puzzle.puzzle_key, rows, status === 'won', MAX_ATTEMPTS);
+    const text = buildShareText(puzzle.puzzle_key, rows, status === 'won', MAX_ATTEMPTS, locale);
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);

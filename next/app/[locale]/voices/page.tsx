@@ -15,16 +15,26 @@ export async function generateMetadata({
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
-  const t = await getTranslations({ locale: params.locale, namespace: 'voices' });
+  const locale = params.locale === 'bur' || params.locale === 'en' ? params.locale : 'ru';
+  const t = await getTranslations({ locale, namespace: 'voices' });
   return {
     metadataBase: getSiteMetadataBase(),
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: buildPageAlternates(params.locale, '/voices'),
+    alternates: buildPageAlternates(locale, '/voices'),
     openGraph: {
       title: t('metaTitle'),
       description: t('metaDescription'),
-      url: `/${params.locale}/voices`,
+      url: `/${locale}/voices`,
+      siteName: 'bur.mn',
+      type: 'website',
+      images: [{ url: `/${locale}/voices/opengraph-image`, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('metaTitle'),
+      description: t('metaDescription'),
+      images: [`/${locale}/voices/opengraph-image`],
     },
   };
 }

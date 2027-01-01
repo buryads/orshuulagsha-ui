@@ -77,6 +77,10 @@ describe('SEO metadata routes', () => {
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
     expect(xml).toContain('<loc>https://bur.mn/ru</loc>');
     expect(xml).toContain('<loc>https://bur.mn/bur/words</loc>');
+    expect(xml).toContain('<loc>https://bur.mn/ru/sagaalgan</loc>');
+    expect(xml).toContain('<loc>https://bur.mn/bur/sagaalgan</loc>');
+    expect(xml).toContain('<loc>https://bur.mn/en/sagaalgan</loc>');
+    expect(xml).toContain('hreflang="bua" href="https://bur.mn/bur/sagaalgan"');
     expect(xml).toContain('<loc>https://bur.mn/en/songs</loc>');
     expect(xml).toContain('<loc>https://bur.mn/ru/songs/aduushanai-duun</loc>');
     expect(xml).toContain('<loc>https://bur.mn/ru/songs/selmeg-udeshe</loc>');

@@ -38,6 +38,9 @@ export function ExploreHead({ totalCount }: ExploreHeadProps): ReactElement {
         </p>
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <Link href="/sagaalgan" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
+          <Icon name="sparkles" size={14} /> Сагаалган
+        </Link>
         <Link href="/family" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
           <Icon name="mic" size={14} /> {tf('navLabel')}
         </Link>

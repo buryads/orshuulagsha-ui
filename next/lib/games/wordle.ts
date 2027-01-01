@@ -1,4 +1,5 @@
 import type { TileState } from '@/lib/api/games';
+import { getSiteUrl } from '@/lib/site-url';
 
 export interface WordleRow {
   guess: string;
@@ -56,6 +57,7 @@ export function buildShareText(
   rows: readonly WordleRow[],
   won: boolean,
   maxAttempts: number,
+  locale: string = 'ru',
 ): string {
   const label = puzzleKey.startsWith('daily:')
     ? puzzleKey.replace('daily:', '')
@@ -64,6 +66,8 @@ export function buildShareText(
   const grid = rows
     .map((r) => r.tiles.map((t) => TILE_EMOJI[t]).join(''))
     .join('\n');
+  const safeLocale = locale === 'bur' || locale === 'en' ? locale : 'ru';
+  const shareUrl = `${getSiteUrl()}/${safeLocale}/games/wordle`;
 
-  return `Buryads Wordle (${label}) ${score}\n\n${grid}`;
+  return `Buryads Wordle (${label}) ${score}\n\n${grid}\n\n${shareUrl}`;
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { renderShareCard } from '@/components/explain/share-card';
 import { AudioButton } from '@/components/marathon/audio-button';
 import { getGreetings, type GreetingItem, type GreetingList } from '@/lib/api/greetings';
@@ -40,6 +41,11 @@ export function CardsBuilder(): ReactElement {
       <header style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <h1 style={{ fontSize: 30, hyphens: 'auto', overflowWrap: 'break-word', fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>{t('title')}</h1>
         <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t('intro')}</p>
+        <div style={{ marginTop: 4 }}>
+          <Link href="/sagaalgan" className="chip" style={{ textDecoration: 'none' }}>
+            ✨ {locale === 'en' ? 'Sagaalgan blessings & translations' : locale === 'bur' ? 'Сагаалганай үреэлнүүд ба оршуулга' : 'Все поздравления с Сагаалганом и переводом →'}
+          </Link>
+        </div>
       </header>
 
       {load.status === 'loading' && <p style={{ color: 'var(--text-muted)' }}>{t('loading')}</p>}

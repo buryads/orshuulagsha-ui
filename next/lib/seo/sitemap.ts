@@ -19,6 +19,7 @@ export interface StaticSitemapRoute {
 export const STATIC_SITEMAP_ROUTES: readonly StaticSitemapRoute[] = [
   { path: '', changeFrequency: 'daily', priority: 1.0 },
   { path: '/words', changeFrequency: 'daily', priority: 0.9 },
+  { path: '/sagaalgan', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/explore', changeFrequency: 'daily', priority: 0.8 },
   { path: '/songs', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/names', changeFrequency: 'monthly', priority: 0.8 },

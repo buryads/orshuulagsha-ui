@@ -15,6 +15,7 @@ import {
   type DistrictDetail,
   type VoiceMapData,
 } from '@/lib/api/voices';
+import { getSiteUrl } from '@/lib/site-url';
 
 export interface VoiceMapClientProps {
   initialData: VoiceMapData | null;
@@ -120,7 +121,7 @@ export function VoiceMapClient({
 
   const handleShareDistrict = async () => {
     if (!selectedSlug || typeof window === 'undefined') return;
-    const url = buildDistrictShareUrl(window.location.origin, locale, selectedSlug);
+    const url = buildDistrictShareUrl(getSiteUrl(), locale, selectedSlug);
     const title = selectedSummary
       ? t('shareTitle', { district: selectedSummary.name })
       : t('title');

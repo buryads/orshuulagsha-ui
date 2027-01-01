@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { ThemeProvider } from '@/components/theme-provider';
+import { YandexMetrika } from '@/components/analytics/yandex-metrika';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { routing } from '@/i18n/routing';
@@ -49,6 +50,7 @@ export default async function LocaleLayout({
         className="antialiased min-h-screen flex flex-col bg-bg text-text"
         style={{ fontFamily: 'var(--font-body)' }}
       >
+        <YandexMetrika />
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <Header />

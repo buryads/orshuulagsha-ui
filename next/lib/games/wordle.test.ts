@@ -63,5 +63,15 @@ describe('wordle helpers', () => {
     expect(text).toContain('Buryads Wordle (2026-12-24) 2/6');
     expect(text).toContain('🟩🟨⬜⬜🟩');
     expect(text).toContain('🟩🟩🟩🟩🟩');
+    expect(text).toContain('https://bur.mn/ru/games/wordle');
+
+    const burText = buildShareText(
+      'daily:2026-12-24',
+      [{ guess: 'абаар', tiles: ['correct', 'correct', 'correct', 'correct', 'correct'] }],
+      true,
+      6,
+      'bur',
+    );
+    expect(burText).toContain('https://bur.mn/bur/games/wordle');
   });
 });
