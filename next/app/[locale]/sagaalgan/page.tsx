@@ -14,6 +14,8 @@ interface SagaalganPageProps {
   params: { locale: string };
 }
 
+export const revalidate = 3600;
+
 export async function generateMetadata({
   params,
 }: SagaalganPageProps): Promise<Metadata> {
